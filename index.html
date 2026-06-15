@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sài Gòn Travel Guide · 西貢旅遊指南 · 2026</title>
+<meta name="description" content="A practical travel guide for Ho Chi Minh City — food, sights, transport, culture, and tips. 胡志明市實用旅遊指南。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & ROOT ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --red:#C0392B; --red2:#E74C3C; --red-lt:#FDF0EE;
+  --gold:#B8860B; --gold-lt:#FDF8E8;
+  --jade:#1A7A5E; --jade-lt:#E8F5F0;
+  --navy:#1A2550; --navy-lt:#EEF1F8;
+  --ink:#1C1C1C; --muted:#666; --border:#E0D8CC;
+  --cream:#FAFAF6; --white:#FFF; --sand:#EDE3D4;
+  --r:12px; --r2:8px;
+  --shadow:0 2px 16px rgba(0,0,0,.08);
+  --shadow2:0 8px 32px rgba(0,0,0,.12);
+}
+html { scroll-behavior:smooth; }
+body { font-family:'Inter',sans-serif; background:var(--cream); color:var(--ink); font-size:15px; line-height:1.7; }
+img { display:block; width:100%; object-fit:cover; }
+a { color:inherit; text-decoration:none; }
+button { cursor:pointer; border:none; font-family:inherit; }
+
+/* ── LANG TOGGLE LOGIC ── */
+body[data-lang="en"]  .zh { display:none !important; }
+body[data-lang="zh"]  .en { display:none !important; }
+
+/* ── STICKY HEADER ── */
+.site-header {
+  position:sticky; top:0; z-index:100;
+  background:rgba(26,37,80,.97);
+  backdrop-filter:blur(12px);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 20px; height:56px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.logo { font-family:'Noto Serif TC',serif; color:#fff; font-size:1rem; font-weight:700; }
+.logo span { color:#E8A020; }
+
+.lang-switch {
+  display:flex; gap:4px; background:rgba(255,255,255,.1);
+  border-radius:100px; padding:3px;
+}
+.lang-btn {
+  padding:4px 14px; border-radius:100px;
+  font-size:.75rem; font-weight:600; letter-spacing:.5px;
+  color:rgba(255,255,255,.6); background:transparent;
+  transition:all .2s;
+}
+.lang-btn.active { background:#E8A020; color:#fff; }
+
+/* ── MOBILE NAV ── */
+.nav-strip {
+  position:sticky; top:56px; z-index:99;
+  background:var(--white); border-bottom:1px solid var(--border);
+  display:flex; overflow-x:auto; gap:0;
+  scrollbar-width:none;
+}
+.nav-strip::-webkit-scrollbar { display:none; }
+.nav-item {
+  flex-shrink:0; display:flex; flex-direction:column;
+  align-items:center; gap:2px;
+  padding:10px 16px;
+  font-size:.62rem; font-weight:600; letter-spacing:.3px;
+  color:var(--muted); text-transform:uppercase;
+  border-bottom:2px solid transparent;
+  transition:all .2s; white-space:nowrap;
+}
+.nav-item .nav-icon { font-size:1.1rem; }
+.nav-item:hover, .nav-item.active { color:var(--red); border-bottom-color:var(--red); }
+
+/* ── HERO ── */
+.hero {
+  background:var(--navy); min-height:92vh;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:60px 24px 48px;
+  position:relative; overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 70% 55% at 95% 5%, rgba(192,57,43,.4) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 5% 90%, rgba(184,134,11,.25) 0%, transparent 55%);
+}
+.hero-bg-text {
+  position:absolute; bottom:-20px; right:-10px;
+  font-family:'Noto Serif TC',serif; font-size:22vw; font-weight:900;
+  color:rgba(255,255,255,.03); line-height:1; user-select:none;
+  pointer-events:none;
+}
+.hero-flag { font-size:2rem; margin-bottom:12px; position:relative; z-index:1; }
+.hero-eyebrow {
+  font-size:.68rem; letter-spacing:4px; text-transform:uppercase;
+  color:rgba(255,255,255,.45); margin-bottom:16px;
+  position:relative; z-index:1;
+}
+.hero h1 {
+  font-family:'Noto Serif TC',serif;
+  font-size:clamp(2.6rem, 9vw, 5.5rem);
+  font-weight:900; color:#fff; line-height:1.05;
+  position:relative; z-index:1;
+}
+.hero h1 em { font-style:italic; color:#E8A020; }
+.hero-sub {
+  font-size:clamp(.9rem, 2.5vw, 1.1rem);
+  color:rgba(255,255,255,.65);
+  margin-top:16px; max-width:560px; line-height:1.65;
+  position:relative; z-index:1;
+}
+.hero-pills {
+  display:flex; gap:8px; flex-wrap:wrap;
+  margin-top:28px; position:relative; z-index:1;
+}
+.pill {
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:100px; padding:5px 14px;
+  font-size:.75rem; color:rgba(255,255,255,.8);
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(6px);
+}
+
+/* ── QUICK INFO BAR ── */
+.info-bar {
+  background:var(--red); display:flex; flex-wrap:wrap;
+}
+.info-tile {
+  flex:1; min-width:160px;
+  padding:16px 18px; display:flex; gap:10px; align-items:flex-start;
+  border-right:1px solid rgba(255,255,255,.15);
+}
+.info-tile:last-child { border-right:none; }
+.info-tile .ti { font-size:1.2rem; flex-shrink:0; }
+.info-tile .tt { font-size:.7rem; opacity:.7; text-transform:uppercase; letter-spacing:1px; margin-bottom:2px; color:#fff; }
+.info-tile .tv { font-size:.83rem; color:#fff; font-weight:500; }
+
+/* ── SECTION WRAPPER ── */
+.section { padding:64px 0; }
+.section.alt { background:var(--white); }
+.wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+
+/* ── SECTION HEADING ── */
+.sec-head { margin-bottom:36px; }
+.sec-kicker {
+  font-size:.65rem; letter-spacing:3.5px; text-transform:uppercase;
+  font-weight:700; margin-bottom:6px; display:flex; align-items:center; gap:8px;
+}
+.sec-kicker::before { content:''; display:block; width:28px; height:2px; border-radius:1px; }
+.sec-title {
+  font-family:'Noto Serif TC',serif;
+  font-size:clamp(1.6rem, 4vw, 2.4rem); font-weight:900;
+  line-height:1.1; color:var(--ink);
+}
+
+.red-theme .sec-kicker { color:var(--red); }
+.red-theme .sec-kicker::before { background:var(--red); }
+.gold-theme .sec-kicker { color:var(--gold); }
+.gold-theme .sec-kicker::before { background:var(--gold); }
+.jade-theme .sec-kicker { color:var(--jade); }
+.jade-theme .sec-kicker::before { background:var(--jade); }
+.navy-theme .sec-kicker { color:var(--navy); }
+.navy-theme .sec-kicker::before { background:var(--navy); }
+
+/* ── PROSE ── */
+.prose p { color:#3a3a3a; margin-bottom:14px; line-height:1.8; }
+.prose ul { list-style:none; margin:8px 0 20px; }
+.prose ul li {
+  padding:6px 0 6px 22px; position:relative;
+  color:#3a3a3a; font-size:.93rem; line-height:1.65;
+  border-bottom:1px solid rgba(0,0,0,.04);
+}
+.prose ul li:last-child { border-bottom:none; }
+.prose ul li::before {
+  content:'→'; position:absolute; left:0; top:8px;
+  font-size:.72rem; font-weight:700;
+}
+.red-theme   .prose ul li::before { color:var(--red); }
+.gold-theme  .prose ul li::before { color:var(--gold); }
+.jade-theme  .prose ul li::before { color:var(--jade); }
+.navy-theme  .prose ul li::before { color:var(--navy); }
+
+.prose h3 {
+  font-size:1rem; font-weight:700; color:var(--ink);
+  margin:32px 0 10px; display:flex; align-items:center; gap:10px;
+}
+.prose h3 .h3-bar { width:3px; height:18px; border-radius:2px; flex-shrink:0; }
+.red-theme  .h3-bar { background:var(--red); }
+.gold-theme .h3-bar { background:var(--gold); }
+.jade-theme .h3-bar { background:var(--jade); }
+.navy-theme .h3-bar { background:var(--navy); }
+
+/* ── CALLOUT ── */
+.callout {
+  border-radius:var(--r); padding:18px 20px;
+  margin:20px 0; display:flex; gap:14px; align-items:flex-start;
+}
+.callout .ci { font-size:1.4rem; flex-shrink:0; margin-top:1px; }
+.callout h4 { font-size:.87rem; font-weight:700; margin-bottom:5px; }
+.callout p, .callout li { font-size:.84rem; color:#444; line-height:1.65; }
+.callout ul { list-style:none; margin-top:6px; }
+.callout ul li { padding:3px 0 3px 14px; position:relative; }
+.callout ul li::before { content:'·'; position:absolute; left:0; font-weight:900; }
+.ct { background:var(--jade-lt); border-left:4px solid var(--jade); }
+.cw { background:#FFF3CD; border-left:4px solid #E8A020; }
+.cd { background:var(--red-lt); border-left:4px solid var(--red); }
+.ci2 { background:var(--navy-lt); border-left:4px solid var(--navy); }
+
+/* ── PLACE CARDS (Sights + Food) ── */
+.card-grid { display:grid; gap:20px; }
+.card-grid-3 { grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); }
+.card-grid-2 { grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); }
+
+.place-card {
+  background:var(--white); border-radius:var(--r);
+  border:1px solid var(--border); overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:transform .2s, box-shadow .2s;
+  display:flex; flex-direction:column;
+}
+.place-card:hover { transform:translateY(-4px); box-shadow:var(--shadow2); }
+
+.card-img {
+  height:200px; position:relative; overflow:hidden; background:#ddd;
+}
+.card-img img { height:100%; transition:transform .4s; }
+.place-card:hover .card-img img { transform:scale(1.04); }
+
+.card-rating {
+  position:absolute; top:10px; right:10px;
+  background:rgba(0,0,0,.6); backdrop-filter:blur(4px);
+  color:#FFD700; font-size:.75rem; font-weight:700;
+  padding:3px 8px; border-radius:100px;
+}
+.card-cat {
+  position:absolute; top:10px; left:10px;
+  background:var(--red); color:#fff;
+  font-size:.62rem; font-weight:700; letter-spacing:1px;
+  text-transform:uppercase; padding:3px 9px; border-radius:100px;
+}
+.card-cat.food-cat { background:var(--gold); }
+.card-cat.exp-cat  { background:var(--navy); }
+
+.card-body { padding:18px; flex:1; display:flex; flex-direction:column; }
+.card-name {
+  font-family:'Noto Serif TC',serif;
+  font-size:1.1rem; font-weight:700; margin-bottom:2px;
+}
+.card-name-zh { font-size:.85rem; color:var(--muted); margin-bottom:6px; }
+.card-viet { font-size:.78rem; color:var(--red); font-style:italic; margin-bottom:8px; font-weight:500; }
+.card-desc { font-size:.84rem; color:#555; line-height:1.65; flex:1; margin-bottom:14px; }
+
+.card-meta { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.meta-tag {
+  background:var(--cream); border:1px solid var(--border);
+  border-radius:6px; padding:3px 10px;
+  font-size:.72rem; color:var(--muted);
+}
+
+.map-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--navy); color:#fff;
+  padding:9px 16px; border-radius:var(--r2);
+  font-size:.78rem; font-weight:600;
+  transition:background .2s;
+}
+.map-btn:hover { background:#253070; }
+.map-btn svg { width:14px; height:14px; fill:currentColor; }
+
+/* Food card special */
+.food-card { background:var(--white); border-radius:var(--r); border:1px solid var(--border); overflow:hidden; box-shadow:var(--shadow); transition:transform .2s, box-shadow .2s; }
+.food-card:hover { transform:translateY(-3px); box-shadow:var(--shadow2); }
+.food-card .card-img { height:180px; }
+.food-card .card-body { padding:16px; }
+.food-price { font-size:.78rem; color:var(--jade); font-weight:700; margin-bottom:10px; }
+
+/* ── TRANSPORT CARDS ── */
+.transport-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin:20px 0; }
+.t-card { background:var(--white); border:1px solid var(--border); border-radius:var(--r); padding:20px; box-shadow:var(--shadow); }
+.t-icon { font-size:2rem; margin-bottom:10px; }
+.t-name { font-weight:700; font-size:.95rem; margin-bottom:6px; }
+.t-name-zh { font-size:.8rem; color:var(--muted); margin-bottom:10px; }
+.t-list { list-style:none; }
+.t-list li { font-size:.82rem; color:#555; padding:4px 0 4px 14px; position:relative; border-bottom:1px solid #f0f0f0; }
+.t-list li::before { content:'·'; position:absolute; left:0; font-weight:900; color:var(--muted); }
+.t-list li:last-child { border-bottom:none; }
+
+/* ── STAY CARDS ── */
+.stay-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; margin:20px 0; }
+.stay-card { background:var(--white); border:1px solid var(--border); border-radius:var(--r); padding:22px; box-shadow:var(--shadow); }
+.stay-badge { display:inline-block; background:var(--gold); color:#fff; font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; padding:2px 10px; border-radius:100px; margin-bottom:10px; }
+.stay-name { font-family:'Noto Serif TC',serif; font-weight:700; font-size:1.05rem; margin-bottom:4px; }
+.stay-name-zh { font-size:.82rem; color:var(--muted); margin-bottom:10px; }
+.stay-list { list-style:none; }
+.stay-list li { font-size:.82rem; color:#555; padding:4px 0 4px 14px; position:relative; border-bottom:1px solid #f0f0f0; }
+.stay-list li::before { content:'→'; position:absolute; left:0; font-size:.7rem; color:var(--gold); font-weight:700; }
+.stay-list li:last-child { border-bottom:none; }
+
+/* ── PHRASE TABLE ── */
+.phrase-table { width:100%; border-collapse:collapse; margin:16px 0; font-size:.85rem; border-radius:var(--r); overflow:hidden; }
+.phrase-table thead th { background:var(--navy); color:#fff; padding:11px 14px; text-align:left; font-size:.7rem; letter-spacing:1.5px; text-transform:uppercase; font-weight:600; }
+.phrase-table tbody tr:nth-child(odd) { background:var(--white); }
+.phrase-table tbody tr:nth-child(even) { background:var(--cream); }
+.phrase-table td { padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:middle; }
+.viet { font-weight:700; color:var(--red); }
+.pron-en { font-size:.8rem; color:var(--jade); font-family:monospace; }
+.pron-zh { font-size:.78rem; color:#8B6800; }
+.meaning-col { color:#444; }
+
+/* ── DO DON'T ── */
+.do-dont { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+.do-box { background:var(--jade-lt); border-radius:var(--r); padding:20px; border:1px solid rgba(26,122,94,.18); }
+.dont-box { background:var(--red-lt); border-radius:var(--r); padding:20px; border:1px solid rgba(192,57,43,.18); }
+.do-box h4 { color:var(--jade); font-size:.88rem; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:7px; }
+.dont-box h4 { color:var(--red); font-size:.88rem; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:7px; }
+.do-box ul, .dont-box ul { list-style:none; }
+.do-box ul li, .dont-box ul li { font-size:.83rem; padding:5px 0 5px 20px; position:relative; border-bottom:1px solid rgba(0,0,0,.05); color:#3a3a3a; line-height:1.55; }
+.do-box ul li::before { content:'✓'; position:absolute; left:0; color:var(--jade); font-weight:700; }
+.dont-box ul li::before { content:'✕'; position:absolute; left:0; color:var(--red); font-weight:700; }
+.do-box ul li:last-child, .dont-box ul li:last-child { border-bottom:none; }
+
+/* ── NOTICE CARDS ── */
+.notice-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; margin:20px 0; }
+.nc { background:var(--white); border-radius:var(--r); border:1px solid var(--border); overflow:hidden; box-shadow:var(--shadow); }
+.nc-h { padding:13px 18px; display:flex; gap:10px; align-items:center; }
+.nc-h.r { background:var(--red); } .nc-h.g { background:var(--gold); }
+.nc-h.j { background:var(--jade); } .nc-h.n { background:var(--navy); }
+.nc-h.o { background:#D4620A; }
+.nc-h .nci { font-size:1.2rem; } .nc-h h4 { font-size:.87rem; font-weight:700; color:#fff; }
+.nc-b { padding:14px 18px; }
+.nc-b ul { list-style:none; }
+.nc-b ul li { font-size:.82rem; color:#444; padding:5px 0 5px 14px; position:relative; border-bottom:1px solid rgba(0,0,0,.05); line-height:1.55; }
+.nc-b ul li::before { content:'·'; position:absolute; left:0; font-weight:900; color:#bbb; }
+.nc-b ul li:last-child { border-bottom:none; }
+
+/* ── TIPS SECTION ── */
+.tips-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
+.tip-c { background:var(--white); border:1px solid var(--border); border-radius:var(--r); padding:18px; display:flex; gap:12px; box-shadow:var(--shadow); }
+.tip-c .tc-icon { font-size:1.5rem; flex-shrink:0; }
+.tip-c h4 { font-size:.87rem; font-weight:700; margin-bottom:5px; }
+.tip-c p { font-size:.8rem; color:#555; line-height:1.6; }
+
+/* ── FOOTER ── */
+.site-footer { background:var(--navy); padding:48px 24px; text-align:center; }
+.site-footer .flag { font-size:2rem; margin-bottom:12px; }
+.site-footer h3 { font-family:'Noto Serif TC',serif; color:#E8A020; font-size:1.1rem; margin-bottom:6px; }
+.site-footer p { color:rgba(255,255,255,.4); font-size:.8rem; }
+
+/* ── DIVIDER BAND ── */
+.band { background:var(--navy); padding:48px 24px; }
+.band h2 { font-family:'Noto Serif TC',serif; color:#E8A020; font-size:clamp(1.2rem,3vw,1.8rem); margin-bottom:8px; }
+.band p { color:rgba(255,255,255,.7); max-width:680px; font-size:.9rem; line-height:1.75; }
+.band-stats { display:flex; gap:28px; flex-wrap:wrap; margin-top:28px; }
+.bstat .bsv { font-family:'Noto Serif TC',serif; font-size:2.2rem; font-weight:900; color:#E8A020; line-height:1; }
+.bstat .bsl { font-size:.72rem; color:rgba(255,255,255,.5); margin-top:3px; }
+
+/* ── NO PHOTO PLACEHOLDER ── */
+.no-photo { height:100%; background:linear-gradient(135deg,#2c3e50,#3d5166); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.no-photo .np-em { font-size:3rem; margin-bottom:8px; }
+.no-photo .np-txt { font-size:.75rem; color:rgba(255,255,255,.5); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px) {
+  .do-dont { grid-template-columns:1fr; }
+  .info-tile { min-width:50%; }
+  .hero { min-height:85vh; }
+  .phrase-table { font-size:.78rem; }
+  .phrase-table td, .phrase-table th { padding:8px 10px; }
+}
+@media(max-width:400px) {
+  .info-tile { min-width:100%; border-right:none; border-bottom:1px solid rgba(255,255,255,.1); }
+}
+
+/* ── SCROLL-REVEAL ANIMATION ── */
+.reveal { opacity:0; transform:translateY(20px); transition:opacity .5s ease, transform .5s ease; }
+.reveal.visible { opacity:1; transform:none; }
+
+/* ── BACK TO TOP ── */
+.btt { position:fixed; bottom:24px; right:20px; width:44px; height:44px; border-radius:50%; background:var(--navy); color:#fff; font-size:1.2rem; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow2); opacity:0; transition:opacity .3s; pointer-events:none; z-index:200; }
+.btt.show { opacity:1; pointer-events:all; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">🇻🇳 <span>Sài Gòn</span> Guide</div>
+  <div class="lang-switch">
+    <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">繁中</button>
+  </div>
+</header>
+
+<!-- NAV STRIP -->
+<nav class="nav-strip" id="mainNav">
+  <a class="nav-item" href="#city"><span class="nav-icon">🏙️</span><span class="en">City</span><span class="zh">城市</span></a>
+  <a class="nav-item" href="#transport"><span class="nav-icon">🚗</span><span class="en">Transport</span><span class="zh">交通</span></a>
+  <a class="nav-item" href="#stay"><span class="nav-icon">🏨</span><span class="en">Stay</span><span class="zh">住宿</span></a>
+  <a class="nav-item" href="#food"><span class="nav-icon">🍜</span><span class="en">Food</span><span class="zh">美食</span></a>
+  <a class="nav-item" href="#sights"><span class="nav-icon">📍</span><span class="en">Sights</span><span class="zh">景點</span></a>
+  <a class="nav-item" href="#culture"><span class="nav-icon">🗣️</span><span class="en">Culture</span><span class="zh">文化</span></a>
+  <a class="nav-item" href="#notices"><span class="nav-icon">⚠️</span><span class="en">Notices</span><span class="zh">須知</span></a>
+  <a class="nav-item" href="#tips"><span class="nav-icon">💡</span><span class="en">Tips</span><span class="zh">小貼士</span></a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">SG</div>
+  <div class="hero-flag">🇻🇳</div>
+  <div class="hero-eyebrow en">HO CHI MINH CITY · TRAVEL GUIDE · 2026</div>
+  <div class="hero-eyebrow zh">胡志明市 · 旅遊指南 · 2026</div>
+  <h1 class="en">Welcome to<br><em>Sài Gòn</em></h1>
+  <h1 class="zh">歡迎來到<br><em>西貢</em></h1>
+  <p class="hero-sub en">Your complete practical guide to Ho Chi Minh City — food, sights, transport, culture, and everything in between.</p>
+  <p class="hero-sub zh">胡志明市完整實用指南——美食、景點、交通、文化，一本在手，通行無阻。</p>
+  <div class="hero-pills">
+    <span class="pill en">🍜 Must-Try Dishes</span><span class="pill zh">🍜 必吃美食</span>
+    <span class="pill en">📍 Iconic Sights</span><span class="pill zh">📍 必訪景點</span>
+    <span class="pill en">🗣️ Useful Phrases</span><span class="pill zh">🗣️ 實用越語</span>
+    <span class="pill en">⚠️ Safety Tips</span><span class="pill zh">⚠️ 安全須知</span>
+  </div>
+</section>
+
+<!-- QUICK INFO BAR -->
+<div class="info-bar">
+  <div class="info-tile">
+    <span class="ti">💱</span>
+    <div><div class="tt en">Currency</div><div class="tt zh">貨幣</div><div class="tv">VND (₫) · 1 TWD ≈ 1,100–1,200 ₫</div></div>
+  </div>
+  <div class="info-tile">
+    <span class="ti">🌡️</span>
+    <div><div class="tt en">Climate</div><div class="tt zh">氣候</div><div class="tv en">27–35°C year-round, tropical</div><div class="tv zh">全年27–35°C，熱帶氣候</div></div>
+  </div>
+  <div class="info-tile">
+    <span class="ti">🗣️</span>
+    <div><div class="tt en">Language</div><div class="tt zh">語言</div><div class="tv en">Vietnamese · English in tourist areas</div><div class="tv zh">越南語 · 觀光區有英文標示</div></div>
+  </div>
+  <div class="info-tile">
+    <span class="ti">⏰</span>
+    <div><div class="tt en">Time Zone</div><div class="tt zh">時區</div><div class="tv en">ICT (UTC+7) · 1 hr behind Taiwan</div><div class="tv zh">ICT（UTC+7），比台灣慢1小時</div></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════
+     SECTION 1 · CITY OVERVIEW
+═══════════════════════════════════ -->
+<section class="section alt navy-theme" id="city">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-kicker"><span class="en">01 · City Overview</span><span class="zh">01 · 城市概覽</span></div>
+    <h2 class="sec-title en">Ho Chi Minh City — What to Expect</h2>
+    <h2 class="sec-title zh">胡志明市——初來乍到，先了解這座城市</h2>
+  </div>
+  <div class="prose reveal">
+    <h3><span class="h3-bar"></span><span class="en">🏙️ The Atmosphere</span><span class="zh">🏙️ 城市氛圍</span></h3>
+    <p class="en">Ho Chi Minh City — still affectionately called "Sài Gòn" by locals — is Vietnam's largest city with over 9 million people. It is loud, colourful, and relentlessly alive. Motorbikes flow like rivers through the streets, street vendors operate from dawn to midnight, and the smell of phở mingles with exhaust fumes and tropical rain. It is completely unlike any East Asian city you've visited — and that's the whole point.</p>
+    <p class="zh">胡志明市——當地人仍親切地叫它「西貢（Sài Gòn）」——是越南最大的城市，人口超過900萬。這座城市喧鬧、色彩繽紛、充滿活力。摩托車像河流一樣在街道上奔流，街邊小販從黎明一直營業到深夜，空氣中瀰漫著河粉香氣、廢氣與熱帶雨的氣息。這裡和任何你去過的東亞城市都不一樣——而這，正是它的魅力所在。</p>
+
+    <ul>
+      <li><span class="en"><strong>Energy:</strong> Very high. The city pulses 24/7. Embrace the rhythm, don't fight it.</span><span class="zh"><strong>能量：</strong>非常旺盛。這座城市24小時不停歇。順著節奏走，不要對抗它。</span></li>
+      <li><span class="en"><strong>People:</strong> Overwhelmingly warm and curious. Smiles are currency here. Taiwanese visitors are especially well-received.</span><span class="zh"><strong>人情味：</strong>當地人熱情友善、充滿好奇心。微笑是這裡最通用的語言。台灣旅客普遍受到歡迎。</span></li>
+      <li><span class="en"><strong>Pace:</strong> Fast in traffic, unhurried at the dinner table. Meals are long, coffee is slow, conversations matter.</span><span class="zh"><strong>步調：</strong>交通快、用餐慢。一頓飯可以吃很久，喝咖啡不催促，重視面對面的交流。</span></li>
+      <li><span class="en"><strong>Weather:</strong> Hot and humid year-round (27–35°C). Two seasons: dry (Dec–Apr) and rainy (May–Nov). Always carry water.</span><span class="zh"><strong>天氣：</strong>全年炎熱潮濕（27–35°C）。分乾季（12–4月）和雨季（5–11月）。隨時帶水。</span></li>
+    </ul>
+
+    <h3><span class="h3-bar"></span><span class="en">🛡️ Safety Overview</span><span class="zh">🛡️ 安全概況</span></h3>
+    <p class="en">HCMC is generally safe for visitors. However, petty theft does occur — especially phone-snatching from motorbikes — so keep your belongings close (phone, wallet, bag). Avoid displaying valuables on the street.</p>
+    <p class="zh">胡志明市對遊客來說整體安全。不過有發生偷竊小事件，尤其是騎摩托車搶奪路人手機，請注意保管好個人財物（手機、錢包、包包）。在街上避免展示貴重物品。</p>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════
+     SECTION 2 · TRANSPORT
+═══════════════════════════════════ -->
+<section class="section red-theme" id="transport">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-kicker"><span class="en">02 · Transportation</span><span class="zh">02 · 交通方式</span></div>
+    <h2 class="sec-title en">Getting Around the City</h2>
+    <h2 class="sec-title zh">在城市中移動</h2>
+  </div>
+  <div class="reveal">
+  <div class="transport-grid">
+    <div class="t-card">
+      <div class="t-icon">📱</div>
+      <div class="t-name en">Grab — Recommended #1</div>
+      <div class="t-name zh">Grab——首選交通方式</div>
+      <div class="t-name-zh en">Your default for every ride</div>
+      <div class="t-name-zh zh">每次出行的首選</div>
+      <ul class="t-list">
+        <li><span class="en">App-based — price fixed before you confirm</span><span class="zh">App叫車，確認前就顯示固定價格</span></li>
+        <li><span class="en">Download before departure from Taiwan</span><span class="zh">出發前在台灣先下載好</span></li>
+        <li><span class="en">Supports cash and card payment</span><span class="zh">支援現金與信用卡付款</span></li>
+        <li><span class="en">GrabCar (4-seat): most comfortable option</span><span class="zh">GrabCar（4座）：最舒適的選擇</span></li>
+        <li><span class="en">Cost D1 ↔ D3: ₫50,000–120,000 (~NT$60–150)</span><span class="zh">市區D1↔D3：₫50,000–120,000（約NT$60–150）</span></li>
+      </ul>
+    </div>
+    <div class="t-card">
+      <div class="t-icon">🚕</div>
+      <div class="t-name en">Metered Taxi</div>
+      <div class="t-name zh">計程車</div>
+      <div class="t-name-zh en">When Grab isn't available</div>
+      <div class="t-name-zh zh">Grab叫不到時的替代選擇</div>
+      <ul class="t-list">
+        <li><span class="en"><strong>Only use:</strong> Vinasun (white) or Mai Linh (green)</span><span class="zh"><strong>只搭：</strong>Vinasun（白色）或Mai Linh（綠色）</span></li>
+        <li><span class="en">Insist the meter is turned on immediately</span><span class="zh">上車後立刻要求開計費錶</span></li>
+        <li><span class="en">Avoid taxis that approach you first</span><span class="zh">避免主動攬客的計程車</span></li>
+        <li><span class="en">Both companies have English-speaking dispatch</span><span class="zh">兩家公司均有英語客服</span></li>
+      </ul>
+    </div>
+    <div class="t-card">
+      <div class="t-icon">🚶</div>
+      <div class="t-name en">Walking</div>
+      <div class="t-name zh">步行</div>
+      <div class="t-name-zh en">Great within District 1</div>
+      <div class="t-name-zh zh">第一郡內步行很方便</div>
+      <ul class="t-list">
+        <li><span class="en">Footpaths may be blocked by parked motorbikes</span><span class="zh">人行道常被停放的摩托車占用</span></li>
+        <li><span class="en">Walk calmly near the road edge when needed</span><span class="zh">必要時沿路邊平靜步行即可</span></li>
+        <li><span class="en">Best time: early morning (06:00–08:00)</span><span class="zh">最佳步行時段：清晨（6–8點）</span></li>
+        <li><span class="en">Keep phone in pocket while walking</span><span class="zh">步行時手機放口袋，不要拿在手上</span></li>
+      </ul>
+    </div>
+    <div class="t-card">
+      <div class="t-icon">🚌</div>
+      <div class="t-name en">City Bus</div>
+      <div class="t-name zh">市區公車</div>
+      <div class="t-name-zh en">Budget option for longer routes</div>
+      <div class="t-name-zh zh">長途路線的省錢選擇</div>
+      <ul class="t-list">
+        <li><span class="en">Fare: ₫5,000–7,000 (~NT$6–9) per ride</span><span class="zh">票價：₫5,000–7,000（約NT$6–9）</span></li>
+        <li><span class="en">Useful for main routes (Ben Thanh area)</span><span class="zh">主要路線（濱城市場附近）較方便</span></li>
+        <li><span class="en">Not recommended for complex routing</span><span class="zh">路線複雜，不建議初次使用者</span></li>
+      </ul>
+    </div>
+    <div class="t-card">
+      <div class="t-icon">🚇</div>
+      <div class="t-name en">Metro Line 1</div>
+      <div class="t-name zh">地鐵1號線</div>
+      <div class="t-name-zh en">Ben Thanh ↔ Suối Tiên</div>
+      <div class="t-name-zh zh">濱城↔水仙苑</div>
+      <ul class="t-list">
+        <li><span class="en">Modern, clean, air-conditioned</span><span class="zh">現代、乾淨、有冷氣</span></li>
+        <li><span class="en">Opened in late 2024</span><span class="zh">2024年底正式通車</span></li>
+        <li><span class="en">Useful for eastward travel in the city</span><span class="zh">往城市東部移動很方便</span></li>
+        <li><span class="en">Does not reach the airport yet</span><span class="zh">目前尚未延伸至機場</span></li>
+      </ul>
+    </div>
+  </div>
+  </div>
+
+  <div class="prose reveal" style="margin-top:32px;">
+    <h3><span class="h3-bar"></span><span class="en">🏍️ Vietnamese Traffic — What You Need to Know</span><span class="zh">🏍️ 越南交通——你需要知道的事</span></h3>
+    <p class="en">HCMC has approximately 8–9 million registered motorbikes. Traffic operates by its own logic — and once you understand it, it makes sense.</p>
+    <p class="zh">胡志明市約有800–900萬輛登記摩托車。交通運作有其自己的邏輯——一旦你理解了，就會覺得很自然。</p>
+
+    <div class="callout cw">
+      <span class="ci">🚦</span>
+      <div>
+        <h4 class="en">How to Cross the Street — Step by Step</h4>
+        <h4 class="zh">如何過馬路——步驟指南</h4>
+        <ul>
+          <li><span class="en">Wait for a slight gap, then step into the road calmly</span><span class="zh">等待短暫空隙後，平靜地踏上馬路</span></li>
+          <li><span class="en">Walk at a slow, <strong>steady and consistent</strong> pace — do not run or freeze</span><span class="zh">以緩慢、<strong>穩定且一致</strong>的步伐前行——不要跑，也不要突然停下</span></li>
+          <li><span class="en">Motorbikes will automatically flow around you</span><span class="zh">摩托車會自動繞著你行駛</span></li>
+          <li><span class="en">If uncertain, wait beside a local and cross alongside them</span><span class="zh">如果不確定，找個當地人站旁邊，跟著他們一起過</span></li>
+          <li><span class="en">Honking means "I see you" — it is not aggression</span><span class="zh">按喇叭表示「我看到你了」——不是在生氣</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════
+     SECTION 3 · WHERE TO STAY
+═══════════════════════════════════ -->
+<section class="section alt gold-theme" id="stay">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-kicker"><span class="en">03 · Accommodation</span><span class="zh">03 · 住宿推薦</span></div>
+    <h2 class="sec-title en">Where to Stay in HCMC</h2>
+    <h2 class="sec-title zh">在胡志明市住哪裡</h2>
+  </div>
+  <div class="stay-grid reveal">
+    <div class="stay-card">
+      <div class="stay-badge">⭐ Top Pick</div>
+      <div class="stay-name en">District 1 — Bến Nghé</div>
+      <div class="stay-name zh">第一郡——濱城區</div>
+      <div class="stay-name-zh en">City centre, safe, walkable</div>
+      <div class="stay-name-zh zh">市中心，安全，步行方便</div>
+      <ul class="stay-list">
+        <li><span class="en">HCMC's main business and tourist hub</span><span class="zh">胡志明市主要商業與觀光中心</span></li>
+        <li><span class="en">English is widely spoken in shops and restaurants</span><span class="zh">餐廳和商店普遍可以用英語溝通</span></li>
+        <li><span class="en">Walking distance to major landmarks</span><span class="zh">步行可達主要景點</span></li>
+        <li><span class="en">Hotels: Liberty Central, Caravelle, Park Hyatt, or mid-range boutiques on Bùi Thị Xuân St</span><span class="zh">推薦飯店：Liberty Central、Caravelle、Park Hyatt，或裴氏春街一帶的精品飯店</span></li>
+      </ul>
+    </div>
+    <div class="stay-card">
+      <div class="stay-badge" style="background:var(--jade);">🌿 Quiet & Local</div>
+      <div class="stay-name en">District 3</div>
+      <div class="stay-name zh">第三郡</div>
+      <div class="stay-name-zh en">Leafy, residential, great food</div>
+      <div class="stay-name-zh zh">綠意盎然，住宅區，美食豐富</div>
+      <ul class="stay-list">
+        <li><span class="en">More local atmosphere, fewer tourists</span><span class="zh">更在地的氛圍，遊客較少</span></li>
+        <li><span class="en">Excellent local street food and coffee shops</span><span class="zh">優質的街邊小吃和咖啡店</span></li>
+        <li><span class="en">Lower hotel prices compared to District 1</span><span class="zh">住宿價格比第一郡實惠</span></li>
+        <li><span class="en">Hotels: boutique guesthouses along Võ Văn Tần St</span><span class="zh">推薦飯店：武文珍街一帶的精品民宿</span></li>
+      </ul>
+    </div>
+    <div class="stay-card">
+      <div class="stay-badge" style="background:var(--navy);">🏗️ Modern</div>
+      <div class="stay-name en">Bình Thạnh District</div>
+      <div class="stay-name zh">平盛郡</div>
+      <div class="stay-name-zh en">New development, Landmark 81 area</div>
+      <div class="stay-name-zh zh">新興發展區，地標81周邊</div>
+      <ul class="stay-list">
+        <li><span class="en">Home of Landmark 81, HCMC's tallest tower</span><span class="zh">越南最高樓地標81所在地</span></li>
+        <li><span class="en">Good value 4-star options</span><span class="zh">高CP值的四星飯店選擇</span></li>
+        <li><span class="en">Metro Line 1 accessible</span><span class="zh">可搭地鐵1號線</span></li>
+        <li><span class="en">Hotels: Vinpearl Landmark 81, Somerset, Eastin</span><span class="zh">推薦飯店：Vinpearl Landmark 81、Somerset、Eastin</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════
+     FOOD BAND
+═══════════════════════════════════ -->
+<div class="band">
+  <div class="wrap">
+    <h2 class="en">Vietnam: One of the World's Great Food Cultures</h2>
+    <h2 class="zh">越南——世界頂級飲食文化之一</h2>
+    <p class="en">Fresh ingredients, bold umami, light but deeply satisfying. Vietnamese food will feel familiar to Taiwanese palates — yet every dish is an original. And the price? Almost everything costs less than NT$150.</p>
+    <p class="zh">食材新鮮、鮮味濃郁、清淡卻令人回味。對台灣人的味蕾來說，越南料理既熟悉又驚喜——每道菜都有其獨特之處。更棒的是，幾乎每樣美食都不超過NT$150。</p>
+    <div class="band-stats">
+      <div class="bstat"><div class="bsv">₫60K</div><div class="bsl en">Average bowl of phở</div><div class="bsl zh">一碗河粉的平均價格</div></div>
+      <div class="bstat"><div class="bsv">≈NT$75</div><div class="bsl en">That's how cheap it is</div><div class="bsl zh">換算台幣超實惠</div></div>
+      <div class="bstat"><div class="bsv">24/7</div><div class="bsl en">Food is always available</div><div class="bsl zh">隨時都能找到吃的</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════
+     SECTION 4 · FOOD
+═══════════════════════════════════ -->
+<section class="section red-theme" id="food">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-kicker"><span class="en">04 · Must-Try Food</span><span class="zh">04 · 必吃美食</span></div>
+    <h2 class="sec-title en">8 Dishes You Cannot Leave Without Trying</h2>
+    <h2 class="sec-title zh">離開前一定要吃的8道料理</h2>
+  </div>
+
+  <div class="card-grid card-grid-3 reveal">
+
+    <!-- PHO -->
+    <div class="food-card">
+      <div class="card-img"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMqlLxidQQfmP3NAIzmi7XPRzCLPNbKOb0c9D9Je73oG4DWGeSO6yUNPsBNdicdDHXkcfjVPrC87I30Bv1FPgows1Fd4vlRrFmrVkcz7LraN6iTCEaeswKYXNmkkwOuJMtETV5ClQMOR7KViQ=s800-w800-h600" alt="Phở Hòa Pasteur" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'no-photo\'><div class=\'np-em\'>🍜</div><div class=\'np-txt\'>Phở Bò</div></div>'"></div>
+      <div class="card-cat food-cat en">Noodle Soup</div><div class="card-cat food-cat zh">湯麵</div>
+      <div class="card-body">
+        <div class="card-name en">Phở Bò</div><div class="card-name zh">越南牛肉河粉</div>
+        <div class="card-viet">Phở Bò</div>
+        <div class="card-desc en">Vietnam's most iconic dish. Broth simmered 12+ hours with star anise and cinnamon, poured over flat rice noodles and thinly-sliced beef. Finish with bean sprouts, Thai basil, lime and chili.</div>
+        <div class="card-desc zh">越南最具代表性的料理。骨湯熬煮12小時以上，加入八角與肉桂提香，搭配扁米粉與薄切牛肉。再依個人喜好加入豆芽、九層塔、青檸與辣椒。</div>
+        <div class="food-price">₫60,000–90,000 · ~NT$75–110</div>
+        <div class="card-meta"><span class="meta-tag en">📍 Phở Hòa Pasteur, 260C Pasteur, D3</span><span class="meta-tag zh">📍 Phở Hòa Pasteur，Pasteur街260C號，第3郡</span></div>
+        <a class="map-btn" href="https://maps.google.com/?cid=15021671463455039530" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="en">View on Maps</span><span class="zh">在地圖上查看</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- BANH MI -->
+    <div class="food-card">
+      <div class="card-img"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZNZJhzkDLXKB7FebGWxlV7Lz8Cx4CNVN3Np3NFwbUIC0ukYS3dfF2z5OP3upc9uBdOUYFMrFVptEvmd1x-DbgXUU8XjrC9YBatjgRGHV9eEGtBljIAk-EQh4gJFkKK74wKdYzg0A=s800-w800-h600" alt="Bánh Mì Huynh Hoa" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'no-photo\'><div class=\'np-em\'>🥖</div><div class=\'np-txt\'>Bánh Mì</div></div>'"></div>
+      <div class="card-cat food-cat en">Sandwich</div><div class="card-cat food-cat zh">三明治</div>
+      <div class="card-body">
+        <div class="card-name en">Bánh Mì</div><div class="card-name zh">越式法國麵包</div>
+        <div class="card-viet">Bánh Mì</div>
+        <div class="card-desc en">A French colonial legacy transformed into Vietnam's own masterpiece. Crispy baguette stuffed with pâté, chả lụa (pork roll), pickled daikon & carrot, cilantro and jalapeño. Affordable gourmet at its best.</div>
+        <div class="card-desc zh">法國殖民歷史留下的遺產，已完全蛻變為越南自己的傑作。酥脆法棍夾入豬肝醬、越式豬肉卷、醃蘿蔔胡蘿蔔絲、香菜和辣椒。平價中的頂級享受。</div>
+        <div class="food-price">₫35,000–60,000 · ~NT$45–75</div>
+        <div class="card-meta"><span class="meta-tag en">📍 Bánh Mì Huynh Hoa, 26 Lê Thị Riêng, D1</span><span class="meta-tag zh">📍 Bánh Mì Huynh Hoa，黎氏楞街26號，第1郡</span><span class="meta-tag en">⏰ 6:00–22:00</span></div>
+        <a class="map-btn" href="https://maps.google.com/?cid=7665333571196675420" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="en">View on Maps</span><span class="zh">在地圖上查看</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- COM TAM -->
+    <div class="food-card">
+      <div class="card-img">
+        <div class="no-photo"><div class="np-em">🍚</div><div class="np-txt en">Cơm Tấm · Broken Rice</div><div class="np-txt zh">碎米飯</div></div>
+      </div>
+      <div class="card-cat food-cat en">Rice Dish</div><div class="card-cat food-cat zh">飯類</div>
+      <div class="card-body">
+        <div class="card-name en">Cơm Tấm</div><div class="card-name zh">碎米飯</div>
+        <div class="card-viet">Cơm Tấm</div>
+        <div class="card-desc en">Saigon's soul food. Fractured jasmine rice topped with a char-grilled pork chop, shredded pork skin, steamed egg cake, and pickled vegetables — all drizzled with sweet fish sauce. The everyday comfort meal of every local.</div>
+        <div class="card-desc zh">西貢的靈魂料理。碎粒茉莉米飯配上炭烤豬排、豬皮絲、蒸蛋糕和醃漬蔬菜，淋上甜鹹魚露。是每位當地人的日常安慰食物。</div>
+        <div class="food-price">₫50,000–80,000 · ~NT$60–100</div>
+        <div class="card-meta"><span class="meta-tag en">📍 Cơm Tấm Bà Ghẻ — multiple locations</span><span class="meta-tag zh">📍 Cơm Tấm Bà Ghẻ，全市多家分店</span></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/C%C6%A1m+T%E1%BA%A5m+B%C3%A0+Gh%E1%BA%BB+Ho+Chi+Minh+City" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="en">Search on Maps</span><span class="zh">在地圖搜尋</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- BANH XEO -->
+    <div class="food-card">
+      <div class="card-img"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMPpI9lI6JPrHTbUZnqYDk-KAT0S6GmK1nv_b8RUceSlKQCVueOebHTeWg1Gz6bNuOSVnaPxClvlahk_SX8MD4C18C5O1FjXYPQCbkEdWnlnEXW4yr64TEwUesld6YGfsIgxVJnNf34iacsFQ4_za2vbg=s800-w800-h600" alt="Bánh Xèo" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'no-photo\'><div class=\'np-em\'>🌮</div><div class=\'np-txt\'>Bánh Xèo</div></div>'"></div>
+      <div class="card-cat food-cat en">Crepe</div><div class="card-cat food-cat zh">煎餅</div>
+      <div class="card-body">
+        <div class="card-name en">Bánh Xèo</div><div class="card-name zh">越式嗶嗶煎餅</div>
+        <div class="card-viet">Bánh Xèo</div>
+        <div class="card-desc en">A turmeric-yellow rice crepe sizzled golden with shrimp, pork, and bean sprouts. Wrap a piece in mustard leaf with fresh mint, then dip into sweet fish sauce. The name means "sizzle" — from the sound it makes in the pan.</div>
+        <div class="card-desc zh">薑黃染色的黃色米漿煎餅，放入蝦、豬肉和豆芽煎至金黃酥脆。撕一塊用芥末葉包起來，加入薄荷葉，沾甜魚露吃。名字來自下油鍋的「嗶嗶」聲。</div>
+        <div class="food-price">₫80,000–120,000 · ~NT$100–150</div>
+        <div class="card-meta"><span class="meta-tag en">📍 Bánh Xèo 46A, 46A Đinh Công Tráng, D1</span><span class="meta-tag zh">📍 Bánh Xèo 46A，丁公壯街46A號，第1郡</span></div>
+        <a class="map-btn" href="https://maps.google.com/?cid=5260223407053297133" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="en">View on Maps</span><span class="zh">在地圖上查看</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- GOI CUON -->
+    <div class="food-card">
+      <div class="card-img"><div class="no-photo"><div class="np-em">🥗</div><div class="np-txt en">Gỏi Cuốn · Fresh Spring Rolls</div><div class="np-txt zh">越式生春捲</div></div></div>
+      <div class="card-cat food-cat en">Starter</div><div class="card-cat food-cat zh">前菜</div>
+      <div class="card-body">
+        <div class="card-name en">Gỏi Cuốn</div><div class="card-name zh">越式生春捲</div>
+        <div class="card-viet">Gỏi Cuốn</div>
+        <div class="card-desc en">Translucent rice paper rolls packed with prawns, pork, vermicelli, lettuce, and fresh mint. Served with a rich hoisin-peanut dipping sauce. Light, healthy, and instantly loveable — perfect as a starter.</div>
+        <div class="card-desc zh">半透明米紙包入鮮蝦、豬肉片、米粉、萵苣和新鮮薄荷。搭配濃郁的海鮮醬花生沾醬。清爽健康，讓人一口接一口——非常適合當前菜。</div>
+        <div class="food-price">₫15,000–25,000 / 個 · ~NT$20–30 each</div>
+        <div class="card-meta"><span class="meta-tag en">📍 Available at most Vietnamese restaurants</span><span class="meta-tag zh">📍 各越南餐廳幾乎都有</span></div>
+        <a class="map-btn" href="https://maps.google.com/?cid=13622103453648835628" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="en">Try at Nhà Hàng Ngon</span><span class="zh">在Ngon餐廳品嚐</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- BUN BO HUE -->
+    <div class="food-card">
+      <div class="card-img"><div class="no-photo"><div class="np-em">🍲</div><div class="np-txt en">Bún Bò Huế · Spicy Noodle Soup</div><div class="np-txt zh">順化牛肉米線</div></div></div>
+      <div class="card-cat food-cat en">Noodle Soup</div><div class="card-cat food-cat zh">湯麵</div>
+      <div class="card-body">
+        <div class="card-name en">Bún Bò Huế</div><div class="card-name zh">順化牛肉米線</div>
+        <div class="card-viet">Bún Bò Huế</div>
+        <div class="card-desc en">Phở's bolder, spicier cousin from the ancient imperial city of Huế. Lemongrass-infused broth with thick round noodles, pork hock, beef shank, and chili oil. A favourite among locals who find phở too mild.</div>
+        <div class="card-desc zh">河粉更濃郁、更辛辣的「表親」，來自古都順化。香茅調香的湯底搭配粗圓米線、豬腳、牛腱肉和辣油。覺得河粉太清淡的人，一定要試試這個！</div>
+        <div class="food-price">₫55,000–85,000 · ~NT$70–105</div>
+        <div class="card-meta"><span class="meta-tag en">📍 Bún Bò Huế Gia Hội — D1 &amp; D3 branches</span><span class="meta-tag zh">📍 Bún Bò Huế Gia Hội，第1郡和第3郡均有分店</span></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/Bun+Bo+Hue+Ho+Chi+Minh+City" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="en">Search on Maps</span><span class="zh">在地圖搜尋</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- CA PHE SUA DA -->
+    <div class="food-card">
+      <div class="card-img"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZN-KUynWXUfii3vu9TQJClAjjtkajTK0FabQL8_zA0cO3ylCLCTA2lOcHgQGHGnzw29h8g2kHFNOBcueIiSSUMpxU1CuYm4cBlzCfjWz3551KMVvzlthC96s-K7HcdQ5oz9g4-c0oI-wtx5qA=s800-w800-h600" alt="The Workshop Coffee" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'no-photo\'><div class=\'np-em\'>☕</div><div class=\'np-txt\'>Cà Phê</div></div>'"></div>
+      <div class="card-cat food-cat en">Coffee</div><div class="card-cat food-cat zh">咖啡</div>
+      <div class="card-body">
+        <div class="card-name en">Cà Phê Sữa Đá</div><div class="card-name zh">越南冰奶咖啡</div>
+        <div class="card-viet">Cà Phê Sữa Đá</div>
+        <div class="card-desc en">Vietnam's national drink. Dark robusta drip coffee filtered slowly through a metal phin into condensed milk, then poured over ice. Stronger than espresso, sweeter than a latte. Also try: Cà Phê Dừa (coconut coffee) — a creamy, Instagrammable favourite.</div>
+        <div class="card-desc zh">越南的國民飲料。深焙羅布斯塔咖啡慢慢滴入煉乳，再倒入冰塊。比義式濃縮更濃、比拿鐵更甜。也推薦試試Cà Phê Dừa（椰子咖啡）——奶香濃郁，非常值得打卡。</div>
+        <div class="food-price">₫25,000–60,000 · ~NT$30–75</div>
+        <div class="card-meta"><span class="meta-tag en">📍 The Workshop Coffee, 27 Ngô Đức Kế, D1</span><span class="meta-tag zh">📍 The Workshop Coffee，吳德繼街27號，第1郡</span><span class="meta-tag en">⏰ 8:00–20:30</span></div>
+        <a class="map-btn" href="https://maps.google.com/?cid=8864834756804505306" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="en">View on Maps</span><span class="zh">在地圖上查看</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- LAU -->
+    <div class="food-card">
+      <div class="card-img"><div class="no-photo"><div class="np-em">🍲</div><div class="np-txt en">Lẩu · Vietnamese Hot Pot</div><div class="np-txt zh">越南火鍋</div></div></div>
+      <div class="card-cat food-cat en">Hot Pot</div><div class="card-cat food-cat zh">火鍋</div>
+      <div class="card-body">
+        <div class="card-name en">Lẩu</div><div class="card-name zh">越南火鍋</div>
+        <div class="card-viet">Lẩu</div>
+        <div class="card-desc en">Vietnamese hot pot is a communal, festive affair perfect for groups. Try Lẩu Thái (spicy tom yum broth) or the adventurous Lẩu Mắm (fermented fish broth — deeply flavourful). Loaded with seafood, vegetables and fresh herbs.</div>
+        <div class="card-desc zh">越南火鍋是熱鬧的共食體驗，非常適合團體用餐。推薦Lẩu Thái（泰式酸辣湯底）或大膽嘗試Lẩu Mắm（發酵魚湯底，風味濃郁）。食材豐盛，有海鮮、蔬菜和新鮮香草。</div>
+        <div class="food-price">₫200,000–400,000 / 人 · ~NT$250–500 per person</div>
+        <div class="card-meta"><span class="meta-tag en">📍 Available at most hot pot restaurants citywide</span><span class="meta-tag zh">📍 全市各大火鍋餐廳均有供應</span></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/Lau+hot+pot+Ho+Chi+Minh+City" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="en">Search on Maps</span><span class="zh">在地圖搜尋</span>
+        </a>
+      </div>
+    </div>
+
+  </div><!-- /food card grid -->
+
+  <!-- FOOD SAFETY + ETIQUETTE -->
+  <div class="prose reveal" style="margin-top:48px;">
+    <h3><span class="h3-bar"></span><span class="en">🦠 Food Safety Tips</span><span class="zh">🦠 飲食安全小提醒</span></h3>
+    <ul>
+      <li><span class="en"><strong>Water:</strong> Never drink tap water. Buy bottled water from any convenience store (₫10,000–15,000/bottle).</span><span class="zh"><strong>飲水：</strong>絕對不要喝自來水。在任何便利商店購買瓶裝水（₫10,000–15,000/瓶）。</span></li>
+      <li><span class="en"><strong>Ice:</strong> Restaurant ice in HCMC is commercially produced and generally safe.</span><span class="zh"><strong>冰塊：</strong>胡志明市餐廳的冰塊為商業生產，通常安全。</span></li>
+      <li><span class="en"><strong>Street food:</strong> Look for stalls with high turnover and food cooked in front of you — these are always the safest and tastiest.</span><span class="zh"><strong>街邊小吃：</strong>選擇人氣旺、當場現煮的攤位——這些通常最安全也最好吃。</span></li>
+      <li><span class="en"><strong>Stomach prep:</strong> Bring common stomach ache medicine or cold medicine from Taiwan. Even small changes in eating habits can cause temporary stomach discomfort.</span><span class="zh"><strong>備藥：</strong>從台灣帶一些腸胃藥或感冒藥。即使飲食習慣的小小改變，也可能造成暫時性腸胃不適。</span></li>
+    </ul>
+
+    <h3><span class="h3-bar"></span><span class="en">🥢 Dining Etiquette</span><span class="zh">🥢 越南用餐禮儀</span></h3>
+    <ul>
+      <li><span class="en">Dishes are placed in the center and shared — order a variety and let everyone try everything.</span><span class="zh">料理擺在桌子中央共享——多點幾樣，讓每個人都能嚐到。</span></li>
+      <li><span class="en">Pour drinks for others before yourself. Younger people pour for elders first.</span><span class="zh">先幫別人倒飲料，再倒自己的。晚輩先幫長輩倒。</span></li>
+      <li><span class="en">To call a server, raise your hand or say <strong>"Em ơi!"</strong> — never snap fingers.</span><span class="zh">要叫服務員，請舉手或說<strong>「Em ơi！」</strong>——不要彈手指。</span></li>
+      <li><span class="en">Tipping is not mandatory but deeply appreciated (₫20,000–50,000 for a meal).</span><span class="zh">小費非強制但很受歡迎（一餐₫20,000–50,000）。</span></li>
+      <li><span class="en">Do not leave chopsticks standing upright in a bowl of rice — this is a funeral gesture.</span><span class="zh">不要把筷子插在飯碗裡——這是祭祀喪禮的動作。</span></li>
+    </ul>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════
+     SECTION 5 · SIGHTS
+═══════════════════════════════════ -->
+<section class="section alt jade-theme" id="sights">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-kicker"><span class="en">05 · Places to Visit</span><span class="zh">05 · 必訪景點</span></div>
+    <h2 class="sec-title en">Sights, Experiences & Short Trips</h2>
+    <h2 class="sec-title zh">景點、體驗與近郊小旅行</h2>
+  </div>
+
+  <div class="card-grid card-grid-3 reveal">
+
+    <!-- REUNIFICATION PALACE -->
+    <div class="place-card">
+      <div class="card-img"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPUsGKq6_T4-Aijy9WLgZILEGA9oAUhQycKLGLTHYVGCZwOHjS1GLdCBeOQAEfC_KtffXRfrkbo101R8ttnBEWzODlqpuCIIRpvylSkfapAQlyzu_ipCSaLK5JLcolATQ85UH7MQnIo182i=s800-w800-h600" alt="Reunification Palace" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'no-photo\'><div class=\'np-em\'>🏛️</div></div>'">
+        <div class="card-cat en">History</div><div class="card-cat zh">歷史</div>
+        <div class="card-rating">★ 4.5</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name en">Reunification Palace</div><div class="card-name zh">統一宮</div>
+        <div class="card-name-zh en">Dinh Thống Nhất</div><div class="card-name-zh zh">Dinh Thống Nhất</div>
+        <div class="card-desc en">The site where the Vietnam War effectively ended on April 30, 1975. Presidential halls, war rooms, and underground bunkers all preserved in their original state. Walking through feels like stepping back in time.</div>
+        <div class="card-desc zh">1975年4月30日越戰終結之地。總統府各廳室、戰情室和地下碉堡均以原貌保存。漫步其中，彷彿穿越回那個歷史時刻。</div>
+        <div class="card-meta">
+          <span class="meta-tag en">🕐 07:00–18:00</span><span class="meta-tag zh">🕐 07:00–18:00</span>
+          <span class="meta-tag en">🎟 ₫80,000 (~NT$100)</span><span class="meta-tag zh">🎟 ₫80,000（約NT$100）</span>
+          <span class="meta-tag en">⏱ Allow 1.5 hrs</span><span class="meta-tag zh">⏱ 建議1.5小時</span>
+        </div>
+        <a class="map-btn" href="https://maps.google.com/?cid=1695404177673260394" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="en">View on Maps</span><span class="zh">在地圖上查看</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- WAR REMNANTS MUSEUM -->
+    <div class="place-card">
+      <div class="card-img"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPalM-_Gfy67smTXsxf-ZcmKZ3K3ZjwsUXsE9mx8v1VABnpZl3yZp_xSTx_nVJyB9WqLq7OW29xIC8N_65XTE3f4hgnclZLJp2D517PAPIiY3XzwxIvHHC8TvQ7vXD8HxgsyB6WqiUkrxr3cg=s800-w800-h600" alt="War Remnants Museum" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'no-photo\'><div class=\'np-em\'>🏺</div></div>'">
+        <div class="card-cat en">Museum</div><div class="card-cat zh">博物館</div>
+        <div class="card-rating">★ 4.5</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name en">War Remnants Museum</div><div class="card-name zh">戰爭遺跡博物館</div>
+        <div class="card-name-zh">Bảo Tàng Chứng Tích Chiến Tranh</div>
+        <div class="card-desc en">Vietnam's most visited museum. Powerful photography and wartime artifacts that offer an unflinching look at the Vietnam War. Sobering and essential — allow 1.5–2 hours.</div>
+        <div class="card-desc zh">越南參觀人次最多的博物館。震撼人心的戰爭攝影與文物，呈現越戰最真實的面貌。令人深思，不可錯過——建議預留1.5–2小時。</div>
+        <div class="card-meta">
+          <span class="meta-tag en">🕐 07:30–17:30</span><span class="meta-tag zh">🕐 07:30–17:30</span>
+          <span class="meta-tag en">🎟 ₫40,000 (~NT$50)</span><span class="meta-tag zh">🎟 ₫40,000（約NT$50）</span>
+        </div>
+        <a class="map-btn" href="https://maps.google.com/?cid=8996304053010199722" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="en">View on Maps</span><span class="zh">在地圖上查看</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- NOTRE DAME -->
+    <div class="place-card">
+      <div class="card-img"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPPd4I7wFUzLRHY3NbmwbQFRSYbpB9y5HqowjNIwA39G34Wti4VWn1mhKbHca8bGXISSXsVLkFIYGBhPHw1FWUzUXTZcUQSixAttXJJ6O0ZBjqEf6U9sDPKBrhq3DxmsbmbaNyy_UT7f004=s800-w800-h600" alt="Notre Dame Cathedral" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'no-photo\'><div class=\'np-em\'>⛪</div></div>'">
+        <div class="card-cat en">Landmark</div><div class="card-cat zh">地標</div>
+        <div class="card-rating">★ 4.4</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name en">Notre-Dame Cathedral + Post Office</div><div class="card-name zh">聖母聖殿主教座堂＋中央郵局</div>
+        <div class="card-name-zh">Nhà Thờ Đức Bà + Bưu Điện Thành Phố</div>
+        <div class="card-desc en">Twin icons of French colonial Saigon (1877–1880). The red-brick cathedral stands opposite the magnificent Central Post Office — designed by Gustave Eiffel's team and still fully operational today.</div>
+        <div class="card-desc zh">法國殖民時期西貢的雙子地標（1877–1880年建）。紅磚教堂對面就是壯觀的中央郵局——由艾菲爾鐵塔設計團隊設計，至今仍在正常運作。</div>
+        <div class="card-meta">
+          <span class="meta-tag en">🆓 Free to view</span><span class="meta-tag zh">🆓 免費參觀</span>
+          <span class="meta-tag en">📍 Công xã Paris Square, D1</span><span class="meta-tag zh">📍 巴黎公社廣場，第1郡</span>
+        </div>
+        <a class="map-btn" href="https://maps.google.com/?cid=16739696829681982277" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="en">View on Maps</span><span class="zh">在地圖上查看</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- JADE EMPEROR PAGODA -->
+    <div class="place-card">
+      <div class="card-img"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPlWsTMSXWmesuMxD0RJ1ZLr2QRPPz6j_B1YpuS9Rt2JsmYmAkfNkQjIDT53eY2hjawmbkfLMdN9-8DA8fSpYu86HuSSwmKwbwABHezRBbsftk7lymfNhPbi0GrdWznjCSF0mTkWsiMFtyrGOLxkneI4w=s800-w800-h600" alt="Jade Emperor Pagoda" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'no-photo\'><div class=\'np-em\'>🛕</div></div>'">
+        <div class="card-cat en">Temple</div><div class="card-cat zh">廟宇</div>
+        <div class="card-rating">★ 4.7</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name en">Jade Emperor Pagoda</div><div class="card-name zh">玉皇殿</div>
+        <div class="card-name-zh">Chùa Ngọc Hoàng</div>
+        <div class="card-desc en">A stunning Taoist temple with incense-filled halls and intricate wood carvings. Taiwanese visitors will feel right at home — the deities here (Jade Emperor, Mazu, Tu Di Gong) are the same ones worshipped in Taiwan. Don't miss the sacred turtle pond.</div>
+        <div class="card-desc zh">精美的道教廟宇，香火裊繞、木雕精緻。台灣旅客來這裡一定倍感親切——這裡供奉的神明（玉皇大帝、媽祖、土地公）與台灣的廟宇完全相同。別忘了看院子裡的神龜池。</div>
+        <div class="card-meta">
+          <span class="meta-tag en">🕐 07:00–18:00</span><span class="meta-tag zh">🕐 07:00–18:00</span>
+          <span class="meta-tag en">🆓 Free entry</span><span class="meta-tag zh">🆓 免費入場</span>
+          <span class="meta-tag en">📍 73 Mai Thị Lựu, D1</span><span class="meta-tag zh">📍 梅氏楼街73號，第1郡</span>
+        </div>
+        <a class="map-btn" href="https://maps.google.com/?cid=4102120846024444045" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="en">View on Maps</span><span class="zh">在地圖上查看</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- THIEN HAU -->
+    <div class="place-card">
+      <div class="card-img"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZOZ4Wp3lGAUrrKTxGLjZ3RuYl-K6PGfMt1Ulxea_CXQ1Lwx9bHZ5WbW-j-7aos9-w_KXjeG7YuUcGLxoi7go1V5gTWUqJFl_YjDGl3DbUonGzz0vZpXHf0ATWkVJy3NOyr1P5mnLfEke10PEw=s800-w800-h600" alt="Thien Hau Pagoda" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'no-photo\'><div class=\'np-em\'>🔴</div></div>'">
+        <div class="card-cat en">Chinatown</div><div class="card-cat zh">唐人街</div>
+        <div class="card-rating">★ 4.6</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name en">Thiên Hậu Pagoda</div><div class="card-name zh">天后廟（堤岸）</div>
+        <div class="card-name-zh">Chùa Bà Thiên Hậu</div>
+        <div class="card-desc en">Built by Cantonese immigrants in 1760, this is the spiritual heart of Chợ Lớn — HCMC's vast Chinatown. The ceiling of hanging incense coils is visually breathtaking. Free entry, and deeply familiar to any Taiwanese visitor.</div>
+        <div class="card-desc zh">1760年由廣東移民建造，是堤岸（Chợ Lớn）——胡志明市廣大唐人街——的精神中心。天花板上懸掛的盤狀線香視覺震撼。免費入場，對台灣旅客來說極度親切熟悉。</div>
+        <div class="card-meta">
+          <span class="meta-tag en">🕐 06:00–17:30</span><span class="meta-tag zh">🕐 06:00–17:30</span>
+          <span class="meta-tag en">🆓 Free entry</span><span class="meta-tag zh">🆓 免費入場</span>
+          <span class="meta-tag en">📍 710 Nguyễn Trãi, D5</span><span class="meta-tag zh">📍 阮廌街710號，第5郡</span>
+        </div>
+        <a class="map-btn" href="https://maps.google.com/?cid=2624174615134138519" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="en">View on Maps</span><span class="zh">在地圖上查看</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- BEN THANH -->
+    <div class="place-card">
+      <div class="card-img"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZNuVabwPNmgKXh9Y-aM9zk0GCBlU9g1IuxoxxXu0SQM8U79LaxPydDcBxf-LiohmlOOkAyneqnr4vppixwgHVVhsCZLxRTUzjrineMYr6Z6HSV5G_7qjjdwLWl2tYE4HSvmhNg4ju5XBWmZ=s800-w800-h600" alt="Ben Thanh Market" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'no-photo\'><div class=\'np-em\'>🛍️</div></div>'">
+        <div class="card-cat en">Market</div><div class="card-cat zh">市集</div>
+        <div class="card-rating">★ 4.0</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name en">Bến Thành Market</div><div class="card-name zh">濱城市場</div>
+        <div class="card-name-zh">Chợ Bến Thành</div>
+        <div class="card-desc en">Saigon's most iconic covered market. Souvenirs, coffee, spices, clothing and local snacks all under one roof. Prices are higher than local markets — bargain boldly. The opening price is usually 2–3× the real price.</div>
+        <div class="card-desc zh">西貢最具代表性的室內市場。紀念品、咖啡、香料、服飾和在地小吃一站購齊。價格比一般市場高，要大力殺價。開口價通常是實際成交價的2–3倍。</div>
+        <div class="card-meta">
+          <span class="meta-tag en">🕐 Open until 18:00</span><span class="meta-tag zh">🕐 營業至18:00</span>
+          <span class="meta-tag en">🆓 Free entry</span><span class="meta-tag zh">🆓 免費入場</span>
+          <span class="meta-tag en">📍 District 1 centre</span><span class="meta-tag zh">📍 第1郡中心</span>
+        </div>
+        <a class="map-btn" href="https://maps.google.com/?cid=10190288580948819760" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="en">View on Maps</span><span class="zh">在地圖上查看</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- LANDMARK 81 -->
+    <div class="place-card">
+      <div class="card-img"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMj7AJBjXLk5Ace5RMDUXtlMVCsG5lQ83Psy8D_JuR0XMFh0cCOLzYG7_bBwRHEuibvLBU0fNtAJic63A0EVXg7Gug19KIddupldFaCfeUN_C_x6l470gvsQcQXHEoiuqicvRtgZkD9e0Y-iZ33de5KBw=s800-w800-h600" alt="Landmark 81" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'no-photo\'><div class=\'np-em\'>🌆</div></div>'">
+        <div class="card-cat en">Skyview</div><div class="card-cat zh">觀景台</div>
+        <div class="card-rating">★ 4.6</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name en">Landmark 81 · SkyView</div><div class="card-name zh">地標81觀景台</div>
+        <div class="card-name-zh">Landmark 81 – Saigon SkyView</div>
+        <div class="card-desc en">Vietnam's tallest building at 461m. The observation deck on floors 75–79 gives a breathtaking 360° view of the city. Visit at sunset for the most dramatic scenery. The EON Heli Bar on-site is perfect for a celebratory drink.</div>
+        <div class="card-desc zh">越南最高建築，高達461公尺。75–79樓的觀景台可360度俯瞰整座城市，壯觀無比。日落時分前往，景色最為震撼。頂樓的EON Heli Bar適合來杯慶祝飲品。</div>
+        <div class="card-meta">
+          <span class="meta-tag en">🎟 ₫500,000 (~NT$600)</span><span class="meta-tag zh">🎟 ₫500,000（約NT$600）</span>
+          <span class="meta-tag en">🌅 Best at sunset</span><span class="meta-tag zh">🌅 日落時分最美</span>
+          <span class="meta-tag en">📍 720A Điện Biên Phủ, Bình Thạnh</span><span class="meta-tag zh">📍 平盛郡奠邊府街720A號</span>
+        </div>
+        <a class="map-btn" href="https://maps.google.com/?cid=3939612233067731661" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="en">View on Maps</span><span class="zh">在地圖上查看</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- BUI VIEN -->
+    <div class="place-card">
+      <div class="card-img"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPzeCVDxyfATRl6jko_A-r5re7QN8XnTgnwmja6KD0ufXgG0wJjET4wteNedZwrSgraS9i_pKwXL4gWTh54ZJaplbPo8ErIdmVmZZuVz_pCaGp5aJkk3wEoOhOzRmdVbdcFM9DEqb1xmpYJ5A=s800-w800-h600" alt="Bui Vien Walking Street" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'no-photo\'><div class=\'np-em\'>🌙</div></div>'">
+        <div class="card-cat exp-cat en">Night Scene</div><div class="card-cat exp-cat zh">夜間體驗</div>
+        <div class="card-rating">★ 4.3</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name en">Bùi Viện Walking Street</div><div class="card-name zh">裴文步行街</div>
+        <div class="card-name-zh">Phố Đi Bộ Bùi Viện</div>
+        <div class="card-desc en">HCMC's most electrifying night street. Closed to traffic after 19:00, it fills with neon lights, live music, and cold beers for just ₫15,000. Lively and safe in groups — the best place to feel Saigon's youthful energy.</div>
+        <div class="card-desc zh">胡志明市最充滿活力的夜間步行街。每晚19:00後封街，霓虹燈亮起、現場音樂響起，冷啤酒只要₫15,000。團體出行安全又熱鬧——感受西貢年輕活力的最佳場所。</div>
+        <div class="card-meta">
+          <span class="meta-tag en">🕐 Best after 19:00</span><span class="meta-tag zh">🕐 19:00後最精彩</span>
+          <span class="meta-tag en">🆓 Free</span><span class="meta-tag zh">🆓 免費</span>
+          <span class="meta-tag en">📍 Bùi Viện St, D1</span><span class="meta-tag zh">📍 裴文街，第1郡</span>
+        </div>
+        <a class="map-btn" href="https://maps.google.com/?cid=17419937820716483494" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="en">View on Maps</span><span class="zh">在地圖上查看</span>
+        </a>
+      </div>
+    </div>
+
+  </div><!-- /sights grid -->
+
+  <!-- SHORT TRIPS -->
+  <div class="prose reveal" style="margin-top:48px;">
+    <h3><span class="h3-bar"></span><span class="en">🌊 Short Trips from HCMC (1–2 hours away)</span><span class="zh">🌊 胡志明市近郊小旅行（1–2小時車程）</span></h3>
+    <ul>
+      <li><span class="en"><strong>Củ Chi Tunnels (~70km):</strong> The legendary 250km underground tunnel network. Half-day tour — deeply educational. Book through your hotel or a licensed agency.</span><span class="zh"><strong>古芝地道（約70公里）：</strong>傳奇的250公里地下隧道網絡。半日遊，極具歷史教育意義。透過飯店或合法旅行社預訂。</span></li>
+      <li><span class="en"><strong>Mekong Delta — Cái Bè or Bến Tre (~2 hrs):</strong> River cruises, floating markets, coconut candy workshops, and legendary riverside fish lunches. The most rewarding day trip outside the city.</span><span class="zh"><strong>湄公河三角洲——柴棍或檳知（約2小時）：</strong>遊河、水上市場、椰子糖工坊和傳奇的河邊烤魚午餐。城市以外最值回票價的一日遊。</span></li>
+      <li><span class="en"><strong>Vũng Tàu Beach (~2 hrs by road or ferry):</strong> Coastal resort town — good for a half-day escape. The ferry from Bạch Đằng Wharf is scenic and enjoyable.</span><span class="zh"><strong>頭頓海灘（陸路或渡輪約2小時）：</strong>海濱度假小城，適合來半日放鬆。從白藤碼頭搭渡輪前往，沿途風景優美。</span></li>
+    </ul>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════
+     SECTION 6 · CULTURE
+═══════════════════════════════════ -->
+<section class="section alt navy-theme" id="culture">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-kicker"><span class="en">06 · Language & Culture</span><span class="zh">06 · 語言與文化</span></div>
+    <h2 class="sec-title en">Phrases, Customs & Etiquette</h2>
+    <h2 class="sec-title zh">實用語句、風俗與禮儀</h2>
+  </div>
+
+  <div class="prose reveal">
+    <h3><span class="h3-bar"></span><span class="en">🗣️ Essential Vietnamese Phrases</span><span class="zh">🗣️ 實用越南語句</span></h3>
+    <p class="en">Even one Vietnamese word will be met with genuine delight from locals. Here are the ones that matter most — with pronunciation guides tuned for Mandarin-Chinese speakers.</p>
+    <p class="zh">哪怕只說一句越南語，當地人都會非常開心。以下是最實用的語句——發音指引特別針對華語使用者設計。</p>
+  </div>
+
+  <div class="reveal" style="overflow-x:auto;">
+  <table class="phrase-table">
+    <thead>
+      <tr>
+        <th><span class="en">Situation</span><span class="zh">情境</span></th>
+        <th><span class="en">Vietnamese</span><span class="zh">越南語</span></th>
+        <th><span class="en">Pronunciation (EN)</span><span class="zh">華語發音參考</span></th>
+        <th><span class="en">Meaning</span><span class="zh">意思</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="en">Hello</span><span class="zh">打招呼</span></td><td class="viet">Xin chào</td><td><span class="pron-en en">sin · chow</span><span class="pron-zh zh">「新超」xīn-chāo</span></td><td class="meaning-col"><span class="en">Hello</span><span class="zh">你好</span></td></tr>
+      <tr><td><span class="en">Thank you</span><span class="zh">道謝</span></td><td class="viet">Cảm ơn</td><td><span class="pron-en en">gam · uhn</span><span class="pron-zh zh">「感恩」gǎn-ēn</span></td><td class="meaning-col"><span class="en">Thank you</span><span class="zh">謝謝</span></td></tr>
+      <tr><td><span class="en">Sorry / Excuse me</span><span class="zh">道歉／借過</span></td><td class="viet">Xin lỗi</td><td><span class="pron-en en">sin · loy</span><span class="pron-zh zh">「新羅意」xīn-luó-yì</span></td><td class="meaning-col"><span class="en">I'm sorry / Excuse me</span><span class="zh">對不起／不好意思</span></td></tr>
+      <tr><td><span class="en">How much?</span><span class="zh">問價格</span></td><td class="viet">Bao nhiêu?</td><td><span class="pron-en en">bow · nyew?</span><span class="pron-zh zh">「包呢？」bāo-ne?</span></td><td class="meaning-col"><span class="en">How much is this?</span><span class="zh">這個多少錢？</span></td></tr>
+      <tr><td><span class="en">Too expensive</span><span class="zh">殺價</span></td><td class="viet">Đắt quá!</td><td><span class="pron-en en">dat · qwa!</span><span class="pron-zh zh">「打哇！」dǎ-wā</span></td><td class="meaning-col"><span class="en">Too expensive!</span><span class="zh">太貴了！</span></td></tr>
+      <tr><td><span class="en">Delicious!</span><span class="zh">稱讚食物</span></td><td class="viet">Ngon quá!</td><td><span class="pron-en en">ngon · qwa!</span><span class="pron-zh zh">「翁哇！」wēng-wā</span></td><td class="meaning-col"><span class="en">Delicious!</span><span class="zh">好吃！</span></td></tr>
+      <tr><td><span class="en">Not spicy</span><span class="zh">不要辣</span></td><td class="viet">Không cay</td><td><span class="pron-en en">khome · guy</span><span class="pron-zh zh">「空蓋」kōng-gài</span></td><td class="meaning-col"><span class="en">No spice, please</span><span class="zh">不要辣</span></td></tr>
+      <tr><td><span class="en">Calling a server</span><span class="zh">叫服務員</span></td><td class="viet">Em ơi!</td><td><span class="pron-en en">em · oy!</span><span class="pron-zh zh">「鴯哦！」ér-ō</span></td><td class="meaning-col"><span class="en">Excuse me! (to staff)</span><span class="zh">不好意思！（叫服務員）</span></td></tr>
+      <tr><td><span class="en">The bill please</span><span class="zh">結帳</span></td><td class="viet">Tính tiền!</td><td><span class="pron-en en">ting · tyen!</span><span class="pron-zh zh">「定天！」dìng-tiān</span></td><td class="meaning-col"><span class="en">Check, please</span><span class="zh">買單！</span></td></tr>
+      <tr><td><span class="en">Where is...?</span><span class="zh">問路</span></td><td class="viet">... ở đâu?</td><td><span class="pron-en en">... uh · dow?</span><span class="pron-zh zh">「…喔頭？」ō-dōu</span></td><td class="meaning-col"><span class="en">Where is [place]?</span><span class="zh">[地方]在哪裡？</span></td></tr>
+      <tr><td><span class="en">No, thank you</span><span class="zh">婉拒</span></td><td class="viet">Không, cảm ơn</td><td><span class="pron-en en">khome · gam uhn</span><span class="pron-zh zh">「空感恩」kōng-gǎn-ēn</span></td><td class="meaning-col"><span class="en">No, thank you</span><span class="zh">不用了，謝謝</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- DO DON'T -->
+  <div class="prose reveal" style="margin-top:40px;">
+    <h3><span class="h3-bar"></span><span class="en">✅ Do's and Don'ts — The Practical Ones</span><span class="zh">✅ 應該做與不應該做——最實際的那些</span></h3>
+  </div>
+  <div class="do-dont reveal">
+    <div class="do-box">
+      <h4>✅ <span class="en">DO</span><span class="zh">建議這樣做</span></h4>
+      <ul>
+        <li><span class="en">Take off your shoes before entering a pagoda or someone's home — watch what others do</span><span class="zh">進廟宇或民宅前脫鞋——觀察其他人怎麼做</span></li>
+        <li><span class="en">Use Grab for every ride — price is shown before you confirm, no negotiating</span><span class="zh">每次出行都用Grab——確認前就顯示價格，不用討價還價</span></li>
+        <li><span class="en">Carry VND cash — most street stalls and markets don't take cards</span><span class="zh">帶越南盾現金——多數街邊攤位和市場不收刷卡</span></li>
+        <li><span class="en">Say "Cảm ơn" to your server — you'll get a big smile back every time</span><span class="zh">對服務員說「Cảm ơn」——每次都會換來一個大笑臉</span></li>
+        <li><span class="en">Order a variety of dishes and share them at the table — that's how everyone eats here</span><span class="zh">多點幾道菜放桌上共享——這是當地人的用餐方式</span></li>
+        <li><span class="en">Cross the street slowly and steadily — keep your pace, motorbikes will adjust</span><span class="zh">過馬路時步伐穩定緩慢——保持節奏，摩托車會自動閃避</span></li>
+      </ul>
+    </div>
+    <div class="dont-box">
+      <h4>✕ <span class="en">DON'T</span><span class="zh">避免這樣做</span></h4>
+      <ul>
+        <li><span class="en">Drink tap water — ever. Bottled water is everywhere and cheap</span><span class="zh">喝自來水——絕對不行。瓶裝水到處都有，很便宜</span></li>
+        <li><span class="en">Walk while looking at your phone on a busy street — snatch risk is real</span><span class="zh">在熱鬧街道上邊走邊滑手機——被搶的風險是真實存在的</span></li>
+        <li><span class="en">Get into any taxi that isn't Vinasun or Mai Linh — use Grab instead</span><span class="zh">搭乘不是Vinasun或Mai Linh的計程車——改用Grab</span></li>
+        <li><span class="en">Leave chopsticks standing upright in your rice bowl — this is a funeral gesture</span><span class="zh">把筷子插在飯碗裡——這是喪禮的動作</span></li>
+        <li><span class="en">Accept "help" from strangers who approach you near popular tourist spots</span><span class="zh">接受在熱門景點附近主動靠近的陌生人所提供的「幫助」</span></li>
+        <li><span class="en">Rush or show frustration — patience is respected; losing your temper publicly is not</span><span class="zh">表現出急躁或沮喪——耐心是美德；當眾發脾氣會失去尊重</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════
+     SECTION 7 · NOTICES
+═══════════════════════════════════ -->
+<section class="section red-theme" id="notices">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-kicker"><span class="en">07 · ⚠️ Important Notices</span><span class="zh">07 · ⚠️ 重要注意事項</span></div>
+    <h2 class="sec-title en">Read This Before You Land</h2>
+    <h2 class="sec-title zh">落地前請務必閱讀</h2>
+  </div>
+  <div class="callout cd reveal">
+    <span class="ci">🔴</span>
+    <div>
+      <h4 class="en">This section saves you the most headaches. Read it in Taiwan, not at the airport.</h4>
+      <h4 class="zh">這個章節能幫你避開最多麻煩。請在台灣讀，不要到了機場才看。</h4>
+    </div>
+  </div>
+  <div class="notice-grid reveal">
+
+    <div class="nc">
+      <div class="nc-h g"><span class="nci">💱</span><h4><span class="en">Currency & Payments</span><span class="zh">貨幣與付款</span></h4></div>
+      <div class="nc-b"><ul>
+        <li><span class="en">Currency: Vietnamese Đồng (VND / ₫). 1 TWD ≈ 1,100–1,200 VND</span><span class="zh">貨幣：越南盾（VND / ₫）。1台幣 ≈ 1,100–1,200越南盾</span></li>
+        <li><span class="en">Common bills: ₫10K, ₫20K, ₫50K, ₫100K, ₫200K, ₫500K</span><span class="zh">常見面額：₫10K、₫20K、₫50K、₫100K、₫200K、₫500K</span></li>
+        <li><span class="en">Street food and markets: cash only</span><span class="zh">街邊小吃和市場：只收現金</span></li>
+        <li><span class="en">Restaurants and malls: cards increasingly accepted</span><span class="zh">餐廳和購物中心：越來越多接受刷卡</span></li>
+        <li><span class="en">Best exchange: Vietcombank or BIDV ATMs in the city (better rates than airport)</span><span class="zh">最佳換匯：市區Vietcombank或BIDV ATM（比機場匯率好）</span></li>
+        <li><span class="en">Carry ₫200K–₫500K daily cash for street expenses</span><span class="zh">每日攜帶₫200K–₫500K現金備用街頭消費</span></li>
+      </ul></div>
+    </div>
+
+    <div class="nc">
+      <div class="nc-h j"><span class="nci">📱</span><h4><span class="en">SIM Card & Internet</span><span class="zh">SIM卡與網路</span></h4></div>
+      <div class="nc-b"><ul>
+        <li><span class="en">Buy a local SIM at the airport on arrival or in Taiwan before you depart</span><span class="zh">抵達後在機場購買當地SIM卡，或出發前在台灣先辦好</span></li>
+        <li><span class="en">Best networks: Viettel, Vinaphone, Mobifone</span><span class="zh">推薦電信商：Viettel、Vinaphone、Mobifone</span></li>
+        <li><span class="en">Cost: ₫80,000–150,000 for 7-day unlimited data (~NT$100–190)</span><span class="zh">費用：₫80,000–150,000（7天無限上網，約NT$100–190）</span></li>
+        <li><span class="en">You'll need your passport to register the SIM</span><span class="zh">辦卡需要出示護照</span></li>
+        <li><span class="en">4G/5G coverage is strong throughout central HCMC</span><span class="zh">市中心全區4G/5G覆蓋良好</span></li>
+        <li><span class="en">Download Google Maps (offline HCMC) and Grab before departure</span><span class="zh">出發前下載Google地圖（離線地圖）和Grab</span></li>
+      </ul></div>
+    </div>
+
+    <div class="nc">
+      <div class="nc-h n"><span class="nci">🌡️</span><h4><span class="en">Weather & Clothing</span><span class="zh">天氣與穿著</span></h4></div>
+      <div class="nc-b"><ul>
+        <li><span class="en">Temperature: 27–35°C year-round, high humidity</span><span class="zh">氣溫：全年27–35°C，高濕度</span></li>
+        <li><span class="en">Wear lightweight, breathable fabrics (linen, cotton)</span><span class="zh">穿著輕薄透氣的材質（亞麻、棉）</span></li>
+        <li><span class="en">Rainy season (May–Nov): bring a compact umbrella or light poncho</span><span class="zh">雨季（5–11月）：帶折疊傘或輕薄雨衣即可</span></li>
+        <li><span class="en">Sunscreen (SPF 50+) and a hat for outdoor sightseeing</span><span class="zh">戶外觀光必備防曬乳（SPF 50+）和帽子</span></li>
+        <li><span class="en">Cover shoulders and knees when visiting temples or pagodas</span><span class="zh">進入廟宇或佛寺時，請遮住肩膀和膝蓋</span></li>
+      </ul></div>
+    </div>
+
+    <div class="nc">
+      <div class="nc-h r"><span class="nci">🏥</span><h4><span class="en">Health & Emergency</span><span class="zh">健康與緊急聯絡</span></h4></div>
+      <div class="nc-b"><ul>
+        <li><span class="en">Travel insurance is strongly recommended</span><span class="zh">強烈建議購買旅遊保險</span></li>
+        <li><span class="en">Emergency numbers: 113 (Police) · 114 (Fire) · 115 (Ambulance)</span><span class="zh">緊急電話：113（警察）· 114（消防）· 115（救護車）</span></li>
+        <li><span class="en">Good international hospitals: FV Hospital (D7), Vinmec Central Park (Bình Thạnh)</span><span class="zh">推薦國際醫院：FV Hospital（第7郡）、Vinmec Central Park（平盛郡）</span></li>
+        <li><span class="en">Items to bring: common stomach ache medicine, paracetamol, mosquito repellent, sunscreen, bandages</span><span class="zh">建議攜帶：腸胃藥、普拿疼、防蚊液、防曬乳、OK繃</span></li>
+        <li><span class="en">Dengue fever exists in the rainy season — use mosquito repellent especially at dawn and dusk</span><span class="zh">雨季有登革熱——尤其在清晨和黃昏時段務必使用防蚊液</span></li>
+        <li><span class="en">Pharmacy (Nhà thuốc) signs are easy to find throughout the city</span><span class="zh">藥房（Nhà thuốc）招牌全市隨處可見，方便購藥</span></li>
+      </ul></div>
+    </div>
+
+    <div class="nc">
+      <div class="nc-h o"><span class="nci">⚠️</span><h4><span class="en">Scams & Things to Avoid</span><span class="zh">常見詐騙與注意事項</span></h4></div>
+      <div class="nc-b"><ul>
+        <li><span class="en"><strong>Phone snatching:</strong> Never hold your phone while walking near the road. The main risk in HCMC.</span><span class="zh"><strong>搶奪手機：</strong>靠近馬路行走時絕對不要拿著手機。這是胡志明市最常見的安全風險。</span></li>
+        <li><span class="en"><strong>Fake taxis:</strong> Only use Grab, Vinasun, or Mai Linh. Beware of imposters with similar logos.</span><span class="zh"><strong>黑計程車：</strong>只搭Grab、Vinasun或Mai Linh。注意仿冒相似車標的假計程車。</span></li>
+        <li><span class="en"><strong>Overpriced xe ôm:</strong> Always agree on a price before getting on any motorbike taxi — or just use Grab.</span><span class="zh"><strong>摩托車計程車亂喊價：</strong>上車前務必談好價格——或直接用Grab更省事。</span></li>
+        <li><span class="en"><strong>Unsolicited "helpers":</strong> Strangers near tourist spots offering help with directions or photos may expect payment.</span><span class="zh"><strong>主動提供幫助的陌生人：</strong>在景點附近主動幫忙指路或拍照的人，事後可能要求收費。</span></li>
+      </ul></div>
+    </div>
+
+  </div><!-- /notice-grid -->
+</div>
+</section>
+
+
+<!-- ══════════════════════════════
+     SECTION 8 · TIPS
+═══════════════════════════════════ -->
+<section class="section alt jade-theme" id="tips">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-kicker"><span class="en">08 · Visitor Tips</span><span class="zh">08 · 旅行小貼士</span></div>
+    <h2 class="sec-title en">What to Know Before You Go</h2>
+    <h2 class="sec-title zh">出發前的最後叮嚀</h2>
+  </div>
+
+  <div class="tips-grid reveal">
+    <div class="tip-c">
+      <span class="tc-icon">📱</span>
+      <div>
+        <h4><span class="en">Download Before Departure</span><span class="zh">出發前先下載</span></h4>
+        <p class="en">Grab (ridesharing), Google Maps with HCMC offline map, Google Translate with Vietnamese offline pack. Do this on Taiwan Wi-Fi — don't rely on airport internet.</p>
+        <p class="zh">Grab（叫車）、Google Maps（下載胡志明市離線地圖）、Google翻譯（下載越南語離線套件）。在台灣用Wi-Fi下載好，不要依賴機場網路。</p>
+      </div>
+    </div>
+    <div class="tip-c">
+      <span class="tc-icon">💰</span>
+      <div>
+        <h4><span class="en">Have Cash Ready on Day One</span><span class="zh">第一天準備好現金</span></h4>
+        <p class="en">Exchange a small amount (NT$1,000–2,000) to VND before departing Taiwan so you have cash immediately for a taxi or SIM card upon landing.</p>
+        <p class="zh">出發前先換一些越南盾（NT$1,000–2,000），這樣一落地就有現金搭計程車或辦SIM卡。</p>
+      </div>
+    </div>
+    <div class="tip-c">
+      <span class="tc-icon">🌅</span>
+      <div>
+        <h4><span class="en">Try a Morning Street Breakfast</span><span class="zh">試試早晨街頭早餐</span></h4>
+        <p class="en">On at least one morning, get up early and sit at a street stall for phở or bánh mì. Pay ₫50,000. Sit on a plastic stool. Watch Saigon wake up. This 30-minute experience tells you more about Vietnam than any museum.</p>
+        <p class="zh">至少有一天早起，在街邊攤坐下來吃碗河粉或越式三明治，花₫50,000，坐在小塑膠凳上，看西貢慢慢甦醒。這30分鐘的體驗，比任何博物館都更能讓你認識越南。</p>
+      </div>
+    </div>
+    <div class="tip-c">
+      <span class="tc-icon">🎒</span>
+      <div>
+        <h4><span class="en">Pack Smart</span><span class="zh">聰明打包</span></h4>
+        <p class="en">Lightweight clothes, compact umbrella (rainy season), basic medicine from Taiwan, sunscreen, power bank, universal travel adapter (Vietnam uses Type A/C), and small gifts if you have Vietnamese hosts.</p>
+        <p class="zh">輕薄衣物、折疊傘（雨季）、從台灣帶的常備藥、防曬乳、行動電源、萬用旅行插頭（越南用A/C型），以及送給越南東道主的小禮物。</p>
+      </div>
+    </div>
+    <div class="tip-c">
+      <span class="tc-icon">🧠</span>
+      <div>
+        <h4><span class="en">Set the Right Mindset</span><span class="zh">調整正確心態</span></h4>
+        <p class="en">HCMC is not Tokyo or Singapore. Schedules may shift, traffic will shock you, and things won't always go to plan. The groups that enjoy it most are those who embrace the chaos rather than fight it.</p>
+        <p class="zh">胡志明市不是東京或新加坡。行程可能有變動，交通可能讓你震驚，事情不一定按計畫走。最能享受這趟旅行的人，都是那些順著混亂走、不對抗它的人。</p>
+      </div>
+    </div>
+    <div class="tip-c">
+      <span class="tc-icon">🛍️</span>
+      <div>
+        <h4><span class="en">Save Shopping for the Last Day</span><span class="zh">購物留到最後一天</span></h4>
+        <p class="en">By the final day you'll know exactly what you want. Best buys: Vietnamese ground coffee (Trung Nguyên), cashew nuts, lacquerware, silk items, and instant phở packets to bring home.</p>
+        <p class="zh">到了最後一天，你會清楚知道自己想買什麼。推薦伴手禮：越南研磨咖啡（Trung Nguyên）、腰果、漆器、絲綢製品，以及帶回家的即食河粉包。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout ct reveal" style="margin-top:32px;">
+    <span class="ci">🌟</span>
+    <div>
+      <h4 class="en">The Single Best Piece of Advice</h4>
+      <h4 class="zh">最好的一句旅行建議</h4>
+      <p class="en">Eat where locals eat. The best meals in HCMC cost less than NT$100. The worst meals cost NT$600 and are near the most Instagrammable spots. Follow the plastic stools, not the neon signs.</p>
+      <p class="zh">跟著當地人去吃。胡志明市最好吃的一餐花費不超過NT$100。最難吃的那餐要NT$600，而且通常就在最多人打卡的景點旁邊。跟著塑膠凳走，不要跟著霓虹燈走。</p>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="flag">🇻🇳 🇹🇼</div>
+  <h3>Sài Gòn · 西貢 · Ho Chi Minh City</h3>
+  <p style="color:rgba(255,255,255,.55); margin-top:6px;" class="en">Your complete pocket guide to an unforgettable city.</p>
+  <p style="color:rgba(255,255,255,.55); margin-top:6px;" class="zh">胡志明市完整口袋指南，帶你認識這座令人難忘的城市。</p>
+  <p style="color:rgba(255,255,255,.3); font-size:.72rem; margin-top:20px;">Chúc bình an · Safe travels · 一路平安</p>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+// ── LANGUAGE TOGGLE ──
+function setLang(lang) {
+  document.documentElement.setAttribute('data-lang', lang);
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('sg-lang', lang);
+}
+// Restore saved lang
+const saved = localStorage.getItem('sg-lang');
+if (saved) setLang(saved);
+
+// ── SCROLL REVEAL ──
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── BACK TO TOP ──
+const btt = document.getElementById('btt');
+window.addEventListener('scroll', () => {
+  btt.classList.toggle('show', window.scrollY > 400);
+});
+
+// ── ACTIVE NAV ──
+const sections = document.querySelectorAll('section[id]');
+const navItems = document.querySelectorAll('.nav-item');
+const navObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navItems.forEach(n => n.classList.toggle('active', n.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => navObs.observe(s));
+</script>
+</body>
+</html>
