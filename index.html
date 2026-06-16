@@ -27,25 +27,24 @@ body.en .zh{display:none!important;}
 body.zh .en{display:none!important;}
 
 /* HEADER */
-.hdr{position:fixed;top:0;left:0;right:0;z-index:900;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;transition:background .3s;}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:900;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;transition:background .3s;}
 .hdr.on{background:rgba(15,25,35,.96);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.07);}
-.logo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:#fff;}
+.logo{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:900;color:#fff;}
 .logo b{color:var(--g);}
-.nav{display:flex;gap:24px;}
-.nav a{font-size:.75rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.7);transition:color .2s;}
-.nav a:hover{color:#fff;}
-.hr{display:flex;align-items:center;gap:12px;}
-.ls{display:flex;gap:2px;background:rgba(255,255,255,.12);border-radius:100px;padding:3px;}
+.ls{display:flex;gap:2px;background:rgba(255,255,255,.14);border-radius:100px;padding:3px;backdrop-filter:blur(6px);}
 .lb{padding:5px 13px;border-radius:100px;font-size:.72rem;font-weight:700;color:rgba(255,255,255,.6);background:transparent;transition:all .2s;}
 .lb.on{background:var(--g);color:var(--d);}
-.mt{display:none;width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:1.1rem;align-items:center;justify-content:center;}
 
-/* MOBILE MENU */
-.mob{display:none;position:fixed;inset:0;z-index:800;background:rgba(15,25,35,.97);flex-direction:column;align-items:center;justify-content:center;gap:24px;}
-.mob.open{display:flex;}
-.mob a{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:rgba(255,255,255,.8);transition:color .2s;}
-.mob a:hover{color:var(--g);}
-.mob-x{position:absolute;top:18px;right:5vw;font-size:1.6rem;color:#fff;background:none;opacity:.6;}
+/* PERSISTENT NAV STRIP — always visible, scrolls horizontally on small screens */
+.navstrip{position:fixed;top:56px;left:0;right:0;z-index:850;height:44px;background:rgba(15,25,35,.95);backdrop-filter:blur(10px);display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-top:1px solid rgba(255,255,255,.07);box-shadow:0 6px 16px -8px rgba(0,0,0,.3);}
+.navstrip::-webkit-scrollbar{display:none;}
+.ns-item{flex-shrink:0;display:flex;align-items:center;gap:6px;padding:0 16px;height:44px;font-size:.72rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:rgba(255,255,255,.6);border-bottom:2px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap;}
+.ns-ic{font-size:.95rem;}
+.ns-item:hover{color:#fff;}
+.ns-item.active{color:#fff;border-bottom-color:var(--g);}
+
+/* Push anchor-jump targets clear of the fixed header + nav strip */
+section[id]{scroll-margin-top:108px;}
 
 /* HERO */
 .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--d);}
@@ -85,8 +84,7 @@ body.zh .en{display:none!important;}
 /* DAISY */
 .dw{background:linear-gradient(135deg,#FFF9F0,#FDF3E3);border:1px solid #F0D9B0;border-radius:24px;padding:44px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:start;box-shadow:0 4px 32px rgba(201,150,26,.1);}
 .dav{display:flex;flex-direction:column;align-items:center;gap:10px;}
-.dpic{width:110px;height:110px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#f8d7a0,#f0b060);border:3px solid var(--g);display:flex;align-items:center;justify-content:center;font-size:3rem;flex-shrink:0;position:relative;}
-.dpic img{position:absolute;inset:0;border-radius:50%;}
+.dpic{width:110px;height:110px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 30%,#fffef8,#fff4c2 60%,#ffe27a);border:3px solid var(--g);display:flex;align-items:center;justify-content:center;font-size:3rem;flex-shrink:0;position:relative;}
 .dbadge{background:var(--g);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:100px;white-space:nowrap;}
 .dtag{font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;color:var(--g);margin-bottom:10px;}
 .dname{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--ink);margin-bottom:4px;}
@@ -197,17 +195,18 @@ body.zh .en{display:none!important;}
 
 /* RESPONSIVE */
 @media(max-width:768px){
-  .nav{display:none;}.mt{display:flex;}
   .dw{grid-template-columns:1fr;gap:24px;}
   .dav{flex-direction:row;gap:16px;align-items:center;}
   .dpic{width:80px;height:80px;}
   .dd{grid-template-columns:1fr;}
   .fex{grid-template-columns:1fr;}
   .hbd{padding:0 5vw 10vh;}
+  .ns-item{padding:0 13px;font-size:.68rem;}
 }
 @media(max-width:480px){
   .st{min-width:50%;border-right:none;border-bottom:1px solid rgba(255,255,255,.1);}
   .g3{grid-template-columns:1fr;}
+  .logo{font-size:1rem;}
 }
 </style>
 </head>
@@ -215,40 +214,24 @@ body.zh .en{display:none!important;}
 
 <header class="hdr" id="hdr">
   <div class="logo">🇻🇳 <b>Sài Gòn</b> 2026</div>
-  <nav class="nav">
-    <a href="#daisy" class="en">Daisy's Note</a><a href="#daisy" class="zh">Daisy的信</a>
-    <a href="#sights" class="en">Sights</a><a href="#sights" class="zh">景點</a>
-    <a href="#food" class="en">Food</a><a href="#food" class="zh">美食</a>
-    <a href="#transport" class="en">Transport</a><a href="#transport" class="zh">交通</a>
-    <a href="#culture" class="en">Culture</a><a href="#culture" class="zh">文化</a>
-    <a href="#notices" class="en">Notices</a><a href="#notices" class="zh">須知</a>
-  </nav>
-  <div class="hr">
-    <div class="ls">
-      <button class="lb on" data-l="en" onclick="setLang('en')">EN</button>
-      <button class="lb" data-l="zh" onclick="setLang('zh')">繁中</button>
-    </div>
-    <button class="mt" id="mt" onclick="toggleMob()">☰</button>
+  <div class="ls">
+    <button class="lb on" data-l="en" onclick="setLang('en')">EN</button>
+    <button class="lb" data-l="zh" onclick="setLang('zh')">繁中</button>
   </div>
 </header>
 
-<div class="mob" id="mob">
-  <button class="mob-x" onclick="toggleMob()">✕</button>
-  <a href="#daisy" onclick="toggleMob()"><span class="en">Daisy's Note</span><span class="zh">Daisy的推薦信</span></a>
-  <a href="#sights" onclick="toggleMob()"><span class="en">Sights</span><span class="zh">景點</span></a>
-  <a href="#food" onclick="toggleMob()"><span class="en">Food</span><span class="zh">美食</span></a>
-  <a href="#transport" onclick="toggleMob()"><span class="en">Transport</span><span class="zh">交通</span></a>
-  <a href="#culture" onclick="toggleMob()"><span class="en">Culture</span><span class="zh">文化</span></a>
-  <a href="#notices" onclick="toggleMob()"><span class="en">Notices</span><span class="zh">須知</span></a>
-  <div class="ls" style="margin-top:8px;">
-    <button class="lb" data-l="en" onclick="setLang('en');toggleMob()">EN</button>
-    <button class="lb" data-l="zh" onclick="setLang('zh');toggleMob()">繁中</button>
-  </div>
-</div>
+<nav class="navstrip" id="navstrip">
+  <a class="ns-item" href="#daisy"><span class="ns-ic">💌</span><span class="en">Daisy</span><span class="zh">Daisy</span></a>
+  <a class="ns-item" href="#sights"><span class="ns-ic">📍</span><span class="en">Sights</span><span class="zh">景點</span></a>
+  <a class="ns-item" href="#food"><span class="ns-ic">🍜</span><span class="en">Food</span><span class="zh">美食</span></a>
+  <a class="ns-item" href="#transport"><span class="ns-ic">🚗</span><span class="en">Transport</span><span class="zh">交通</span></a>
+  <a class="ns-item" href="#culture"><span class="ns-ic">🗣️</span><span class="en">Culture</span><span class="zh">文化</span></a>
+  <a class="ns-item" href="#notices"><span class="ns-ic">⚠️</span><span class="en">Notices</span><span class="zh">須知</span></a>
+</nav>
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <div class="hbg"><img src="images/hero.jpg" alt="Ho Chi Minh City skyline" id="heroImg"></div>
+  <div class="hbg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ho_Chi_Minh_City_Skyline.jpg?width=1600" alt="Ho Chi Minh City skyline" id="heroImg" onerror="this.style.display='none'"></div>
   <div class="hbd">
     <div class="hey en">Ho Chi Minh City · Travel Guide · 2026</div>
     <div class="hey zh">胡志明市 · 旅遊指南 · 2026</div>
@@ -284,8 +267,7 @@ body.zh .en{display:none!important;}
   <div class="dw rv">
     <div class="dav">
       <div class="dpic">
-        <img src="images/daisy.jpg" alt="Daisy" onerror="this.style.display='none'">
-        <span>👩‍🎓</span>
+        <span>🌼</span>
       </div>
       <div class="dbadge en">Your Guide</div>
       <div class="dbadge zh">你的嚮導</div>
@@ -293,23 +275,23 @@ body.zh .en{display:none!important;}
     <div>
       <div class="dtag en">A note from your Vietnamese friend in Taiwan</div>
       <div class="dtag zh">來自你在台灣的越南朋友的一封信</div>
-      <div class="dname">Daisy 🌸</div>
+      <div class="dname">Daisy 🌼</div>
       <div class="dtitle en">Vietnamese Ph.D. Student · Currently studying in Taiwan</div>
       <div class="dtitle zh">越南博士生 · 目前在台灣求學</div>
       <div class="dmsg en">
-        Hello! I'm Daisy, a Vietnamese Ph.D. student currently studying in Taiwan.<br><br>
-        This guide was prepared especially for Taiwanese professors and classmates who are visiting Ho Chi Minh City — my hometown. I want you to experience the very best of Sài Gòn: the food, the history, the culture, and the warmth of Vietnamese people.<br><br>
-        Whether you have one day or one week, I hope this guide helps you feel at home in my beautiful city. Don't be afraid to explore, try the food, and talk to the locals — they will welcome you with open arms.<br><br>
-        <strong>Hope you enjoy your stay in Vietnam! 🇻🇳❤️</strong>
+        Hello! I'm Daisy 🌼, a Vietnamese Ph.D. student currently studying in Taiwan.<br><br>
+        This guide was prepared especially for Taiwanese professors and classmates visiting Ho Chi Minh City. Although Sài Gòn isn't my hometown, it's a city I love dearly, and I want you to experience the very best of Vietnam: the food, the history, the culture, and the warmth of the Vietnamese people.<br><br>
+        Whether you have one day or one week, I hope this guide helps you feel welcome in my country. Don't be afraid to explore, try the food, and talk to the locals — they will welcome you with open arms.<br><br>
+        <strong>Welcome to Vietnam! 🇻🇳❤️</strong>
       </div>
       <div class="dmsg zh">
-        你好！我是Daisy，一位目前在台灣求學的越南博士生。<br><br>
-        這份指南是專門為來到胡志明市——我的家鄉——的台灣教授和同學們準備的。我希望你們能體驗最好的西貢：美食、歷史、文化，以及越南人的熱情。<br><br>
-        不管你有一天還是一個星期，我希望這份指南能讓你在我美麗的城市裡感到賓至如歸。不要害怕去探索、嘗試美食、和當地人交流——他們會張開雙臂歡迎你。<br><br>
-        <strong>希望你在越南玩得開心！🇻🇳❤️</strong>
+        你好！我是Daisy 🌼，一位目前在台灣求學的越南博士生。<br><br>
+        這份指南是專門為來到胡志明市的台灣教授和同學們準備的。雖然西貢不是我的家鄉，但這是一座我深愛的城市，我希望你們能體驗最好的越南：美食、歷史、文化，以及越南人的熱情。<br><br>
+        不管你有一天還是一個星期，我希望這份指南能讓你在我的國家感到受歡迎。不要害怕去探索、嘗試美食、和當地人交流——他們會張開雙臂歡迎你。<br><br>
+        <strong>歡迎來到越南！🇻🇳❤️</strong>
       </div>
-      <div class="dsign en">— Daisy, Sài Gòn girl in Taiwan 🌸</div>
-      <div class="dsign zh">— Daisy，身在台灣的西貢女孩 🌸</div>
+      <div class="dsign en">— Daisy 🌼, your Vietnamese friend in Taiwan</div>
+      <div class="dsign zh">— Daisy 🌼，在台灣的越南朋友</div>
     </div>
   </div>
 </div>
@@ -330,7 +312,7 @@ body.zh .en{display:none!important;}
     <div class="card">
       <div class="ci">
         <div class="cfl"><span class="cf">🛍️</span><span class="ct en">Bến Thành Market</span><span class="ct zh">濱城市場</span></div>
-        <img src="images/benthanh.jpg" alt="Ben Thanh Market" loading="lazy">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ben_Thanh_market_at_night.JPG?width=800" alt="Ben Thanh Market" loading="lazy" onerror="this.style.display='none'">
         <div class="ctag en">Market</div><div class="ctag zh">市集</div>
         <div class="crat">★ 4.0</div>
       </div>
@@ -347,7 +329,7 @@ body.zh .en{display:none!important;}
     <div class="card">
       <div class="ci">
         <div class="cfl"><span class="cf">🌇</span><span class="ct en">Landmark 81</span><span class="ct zh">地標81</span></div>
-        <img src="images/landmark81.jpg" alt="Landmark 81" loading="lazy">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/A_huge_superstructure_in_Ho_Chi_Minh_City_(37806415345).jpg?width=800" alt="Landmark 81" loading="lazy" onerror="this.style.display='none'">
         <div class="ctag en">Skyview</div><div class="ctag zh">觀景台</div>
         <div class="crat">★ 4.6</div>
       </div>
@@ -364,7 +346,7 @@ body.zh .en{display:none!important;}
     <div class="card">
       <div class="ci">
         <div class="cfl"><span class="cf">🏺</span><span class="ct en">War Remnants Museum</span><span class="ct zh">戰爭遺跡博物館</span></div>
-        <img src="images/warmuseum.jpg" alt="War Remnants Museum" loading="lazy">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/War_Remnants_Museum,_HCMC,_front.JPG?width=800" alt="War Remnants Museum" loading="lazy" onerror="this.style.display='none'">
         <div class="ctag en">Museum</div><div class="ctag zh">博物館</div>
         <div class="crat">★ 4.5</div>
       </div>
@@ -381,7 +363,6 @@ body.zh .en{display:none!important;}
     <div class="card">
       <div class="ci">
         <div class="cfl"><span class="cf">📚</span><span class="ct en">Book Street</span><span class="ct zh">書街</span></div>
-        <img src="images/bookstreet.jpg" alt="Nguyen Van Binh Book Street" loading="lazy">
         <div class="ctag en">Cultural</div><div class="ctag zh">文化</div>
       </div>
       <div class="cb">
@@ -413,7 +394,7 @@ body.zh .en{display:none!important;}
     <div class="card">
       <div class="ci">
         <div class="cfl"><span class="cf">🍜</span><span class="ct">Phở</span></div>
-        <img src="images/pho.jpg" alt="Pho" loading="lazy">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chicken-pho-vietnamese-soup.JPG?width=600" alt="Pho" loading="lazy" onerror="this.style.display='none'">
         <div class="ctag gc en">Noodle Soup</div><div class="ctag gc zh">湯麵</div>
         <div class="crat">₫60K–90K</div>
       </div>
@@ -430,7 +411,7 @@ body.zh .en{display:none!important;}
     <div class="card">
       <div class="ci">
         <div class="cfl"><span class="cf">🥖</span><span class="ct">Bánh Mì</span></div>
-        <img src="images/banhmi.jpg" alt="Banh Mi" loading="lazy">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Coda_Bakery_-_tofu_banh_mi_(24781790626).jpg?width=600" alt="Banh Mi" loading="lazy" onerror="this.style.display='none'">
         <div class="ctag gc en">Sandwich</div><div class="ctag gc zh">三明治</div>
         <div class="crat">₫35K–60K</div>
       </div>
@@ -447,7 +428,6 @@ body.zh .en{display:none!important;}
     <div class="card">
       <div class="ci">
         <div class="cfl"><span class="cf">🍚</span><span class="ct">Cơm Tấm</span></div>
-        <img src="images/comtam.jpg" alt="Com Tam" loading="lazy">
         <div class="ctag gc en">Rice Dish</div><div class="ctag gc zh">飯類</div>
         <div class="crat">₫50K–80K</div>
       </div>
@@ -464,7 +444,7 @@ body.zh .en{display:none!important;}
     <div class="card">
       <div class="ci">
         <div class="cfl"><span class="cf">🌮</span><span class="ct">Bánh Xèo</span></div>
-        <img src="images/banhxeo.jpg" alt="Banh Xeo" loading="lazy">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Banh_xeo_restaurant_on_Dinh_Cong_Trang_Street_(49355818807).jpg?width=600" alt="Banh Xeo" loading="lazy" onerror="this.style.display='none'">
         <div class="ctag gc en">Sizzling Crepe</div><div class="ctag gc zh">嗶嗶煎餅</div>
         <div class="crat">₫80K–120K</div>
       </div>
@@ -481,7 +461,7 @@ body.zh .en{display:none!important;}
     <div class="card">
       <div class="ci">
         <div class="cfl"><span class="cf">🥗</span><span class="ct">Gỏi Cuốn</span></div>
-        <img src="images/goicuon.jpg" alt="Goi Cuon" loading="lazy">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/East-asian-food-spring-rolls-3.jpg?width=600" alt="Goi Cuon" loading="lazy" onerror="this.style.display='none'">
         <div class="ctag gc en">Fresh Rolls</div><div class="ctag gc zh">生春捲</div>
         <div class="crat">₫15K–25K</div>
       </div>
@@ -498,7 +478,7 @@ body.zh .en{display:none!important;}
     <div class="card">
       <div class="ci">
         <div class="cfl"><span class="cf">☕</span><span class="ct">Cà Phê</span></div>
-        <img src="images/coffee.jpg" alt="Vietnamese Coffee" loading="lazy">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ca_Phe_Sua_Da.jpg?width=600" alt="Vietnamese Coffee" loading="lazy" onerror="this.style.display='none'">
         <div class="ctag gc en">Coffee</div><div class="ctag gc zh">咖啡</div>
         <div class="crat">₫25K–60K</div>
       </div>
@@ -741,8 +721,8 @@ body.zh .en{display:none!important;}
   <div class="ft en">Sài Gòn · Ho Chi Minh City · 2026</div>
   <div class="ft zh">西貢 · 胡志明市 · 2026</div>
   <div class="fdaisy">
-    <span class="en">A personal guide prepared with love by <strong>Daisy 🌸</strong> — Vietnamese Ph.D. student in Taiwan</span>
-    <span class="zh">由<strong>Daisy 🌸</strong>——在台越南博士生——用心準備的個人旅遊指南</span>
+    <span class="en">A personal guide prepared with love by <strong>Daisy 🌼</strong> — Vietnamese Ph.D. student in Taiwan</span>
+    <span class="zh">由<strong>Daisy 🌼</strong>——在台越南博士生——用心準備的個人旅遊指南</span>
   </div>
   <nav class="flinks">
     <a href="#daisy"><span class="en">Daisy's Note</span><span class="zh">Daisy的信</span></a>
@@ -752,8 +732,8 @@ body.zh .en{display:none!important;}
     <a href="#culture"><span class="en">Culture</span><span class="zh">文化</span></a>
     <a href="#notices"><span class="en">Notices</span><span class="zh">須知</span></a>
   </nav>
-  <div class="fs en">Chúc bình an · Safe travels · Hope you enjoy Sài Gòn as much as Daisy does 🌸</div>
-  <div class="fs zh">一路平安 · 希望你和Daisy一樣愛上西貢 🌸</div>
+  <div class="fs en">Chúc bình an · Safe travels · Hope you enjoy Vietnam as much as Daisy does 🌼</div>
+  <div class="fs zh">一路平安 · 希望你和Daisy一樣愛上越南 🌼</div>
 </footer>
 
 <button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
@@ -774,12 +754,21 @@ window.addEventListener('scroll',()=>{
   btt.classList.toggle('on',y>500);
 },{passive:true});
 
-function toggleMob(){document.getElementById('mob').classList.toggle('open');}
-
 const obs=new IntersectionObserver(e=>{
   e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target);}});
 },{threshold:.07,rootMargin:'0px 0px -30px 0px'});
 document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// Highlight the active section in the persistent nav strip
+const navLinks=document.querySelectorAll('.ns-item');
+const navObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+    }
+  });
+},{rootMargin:'-108px 0px -65% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>navObs.observe(s));
 
 const hi=document.getElementById('heroImg');
 if(hi)window.addEventListener('scroll',()=>{
