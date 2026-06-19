@@ -49,8 +49,8 @@ section[id]{scroll-margin-top:108px;}
 /* HERO */
 .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--d);}
 .hbg{position:absolute;inset:0;}
-.hbg img{opacity:.5;}
-.hbg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(15,25,35,.95) 0%,rgba(15,25,35,.2) 55%,transparent 100%);}
+.hbg img{opacity:.68;}
+.hbg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(15,25,35,.92) 0%,rgba(15,25,35,.15) 55%,rgba(15,25,35,.05) 100%);}
 .hbd{position:relative;z-index:1;padding:0 7vw 8vh;max-width:800px;}
 .hey{font-size:.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--g);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
 .hey::before{content:'';display:block;width:28px;height:1px;background:var(--g);}
@@ -94,6 +94,7 @@ section[id]{scroll-margin-top:108px;}
 
 /* CARDS */
 .g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px;}
+.g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px;}
 .card{background:var(--wh);border:1px solid var(--bd);border-radius:var(--ra);overflow:hidden;box-shadow:var(--s1);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;}
 .card:hover{transform:translateY(-5px);box-shadow:var(--s2);}
 .ci{height:210px;position:relative;overflow:hidden;background:var(--d);}
@@ -120,6 +121,12 @@ section[id]{scroll-margin-top:108px;}
 .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-bottom:36px;}
 .tc{background:var(--wh);border:1px solid var(--bd);border-radius:var(--ra);padding:22px;box-shadow:var(--s1);border-top:3px solid var(--r);}
 .tci{font-size:1.7rem;margin-bottom:10px;}
+.brand-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.brand-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:7px;font-size:.74rem;font-weight:800;letter-spacing:.3px;color:#fff;}
+.bc-grab{background:#00B14F;}
+.bc-vinasun{background:#fff;color:#E31E24;border:1.5px solid #E31E24;}
+.bc-mailinh{background:#0B7A3C;}
+.bc-xanhsm{background:#00B4D8;}
 .tcn{font-weight:700;font-size:.93rem;color:var(--ink);margin-bottom:3px;}
 .tcs{font-size:.75rem;color:var(--mu);margin-bottom:10px;}
 .tcl li{font-size:.8rem;color:#4a4a4a;padding:4px 0 4px 14px;position:relative;border-bottom:1px solid #f5f0e8;line-height:1.5;}
@@ -224,6 +231,8 @@ section[id]{scroll-margin-top:108px;}
   <a class="ns-item" href="#daisy"><span class="ns-ic">💌</span><span class="en">Daisy</span><span class="zh">Daisy</span></a>
   <a class="ns-item" href="#sights"><span class="ns-ic">📍</span><span class="en">Sights</span><span class="zh">景點</span></a>
   <a class="ns-item" href="#food"><span class="ns-ic">🍜</span><span class="en">Food</span><span class="zh">美食</span></a>
+  <a class="ns-item" href="#chinatown"><span class="ns-ic">🏮</span><span class="en">Chinatown</span><span class="zh">唐人街</span></a>
+  <a class="ns-item" href="#dessert"><span class="ns-ic">🍨</span><span class="en">Dessert</span><span class="zh">甜點</span></a>
   <a class="ns-item" href="#transport"><span class="ns-ic">🚗</span><span class="en">Transport</span><span class="zh">交通</span></a>
   <a class="ns-item" href="#culture"><span class="ns-ic">🗣️</span><span class="en">Culture</span><span class="zh">文化</span></a>
   <a class="ns-item" href="#notices"><span class="ns-ic">⚠️</span><span class="en">Notices</span><span class="zh">須知</span></a>
@@ -231,7 +240,7 @@ section[id]{scroll-margin-top:108px;}
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <div class="hbg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ho_Chi_Minh_City_Skyline.jpg?width=1600" alt="Ho Chi Minh City skyline" id="heroImg" onerror="this.style.display='none'"></div>
+  <div class="hbg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bach_Dang_Quay_(52681304130).jpg?width=1600" alt="Ho Chi Minh City peaceful morning" id="heroImg" onerror="this.style.display='none'"></div>
   <div class="hbd">
     <div class="hey en">Ho Chi Minh City · Travel Guide · 2026</div>
     <div class="hey zh">胡志明市 · 旅遊指南 · 2026</div>
@@ -250,7 +259,7 @@ section[id]{scroll-margin-top:108px;}
 
 <!-- INFO STRIP -->
 <div class="strip">
-  <div class="st"><span class="si">💱</span><div><div class="sl en">Currency</div><div class="sl zh">貨幣</div><div class="sv">VND (₫) · 1 TWD ≈ 1,100 ₫</div></div></div>
+  <div class="st"><span class="si">💱</span><div><div class="sl en">Currency</div><div class="sl zh">貨幣</div><div class="sv">VND (₫) · 1 TWD ≈ 900 ₫</div></div></div>
   <div class="st"><span class="si">🌡️</span><div><div class="sl en">Climate</div><div class="sl zh">氣候</div><div class="sv en">27–35°C · Tropical</div><div class="sv zh">27–35°C · 熱帶氣候</div></div></div>
   <div class="st"><span class="si">🗣️</span><div><div class="sl en">Language</div><div class="sl zh">語言</div><div class="sv en">Vietnamese · English available</div><div class="sv zh">越南語 · 觀光區有英文</div></div></div>
   <div class="st"><span class="si">⏰</span><div><div class="sl en">Time Zone</div><div class="sl zh">時區</div><div class="sv en">UTC+7 · 1 hr behind Taiwan</div><div class="sv zh">UTC+7 · 比台灣慢1小時</div></div></div>
@@ -304,8 +313,8 @@ section[id]{scroll-margin-top:108px;}
     <div class="ey"><span class="en">Must-See Sights</span><span class="zh">必訪景點</span></div>
     <h2 class="st2 en">Explore the <em>City</em></h2>
     <h2 class="st2 zh">探索<em>城市</em></h2>
-    <p class="sl2 en">Four iconic destinations that capture the soul of Sài Gòn — personally recommended by Daisy.</p>
-    <p class="sl2 zh">四個代表西貢靈魂的標誌性目的地——由Daisy親身推薦。</p>
+    <p class="sl2 en">Eight destinations that capture the soul of Sài Gòn — from colonial landmarks to Chinatown temples and wartime history — personally recommended by Daisy.</p>
+    <p class="sl2 zh">八個代表西貢靈魂的目的地——從殖民地標到唐人街廟宇與戰爭歷史——由Daisy親身推薦。</p>
   </div>
   <div class="g3 rv">
 
@@ -338,7 +347,7 @@ section[id]{scroll-margin-top:108px;}
         <div class="czh">Landmark 81 – Saigon SkyView</div>
         <div class="cd en">Vietnam's tallest building at 461m. The observation deck on floors 75–79 delivers a breathtaking 360° panorama of Saigon at sunset. The rooftop bar is perfect for a drink above the clouds — an experience you will not forget.</div>
         <div class="cd zh">越南最高建築，高達461公尺。75–79樓觀景台在日落時分呈現令人屏息的西貢360度全景。頂樓酒吧適合在雲端享用飲品——絕對是難忘的體驗。</div>
-        <div class="cm"><span class="ctg en">🎟 ₫500,000 (~NT$600)</span><span class="ctg zh">🎟 ₫500,000（約NT$600）</span><span class="ctg en">🌅 Best at sunset</span><span class="ctg zh">🌅 日落最美</span></div>
+        <div class="cm"><span class="ctg en">🎟 ₫500,000 (~NT$556)</span><span class="ctg zh">🎟 ₫500,000（約NT$556）</span><span class="ctg en">🌅 Best at sunset</span><span class="ctg zh">🌅 日落最美</span></div>
         <a class="mb" href="https://maps.google.com/?cid=3939612233067731661" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
       </div>
     </div>
@@ -355,7 +364,7 @@ section[id]{scroll-margin-top:108px;}
         <div class="czh">Bảo Tàng Chứng Tích Chiến Tranh</div>
         <div class="cd en">Vietnam's most visited museum — powerful photography and artifacts offer an unflinching look at the Vietnam War. Deeply moving and essential for understanding modern Vietnam. Allow 1.5–2 hours and come with an open heart.</div>
         <div class="cd zh">越南參觀人次最多的博物館——震撼的戰時攝影與文物，直面呈現越戰歷史。深刻感人，是了解現代越南不可或缺的一課。建議預留1.5–2小時，帶著開放的心態參觀。</div>
-        <div class="cm"><span class="ctg en">🕐 7:30–17:30 daily</span><span class="ctg zh">🕐 每天7:30–17:30</span><span class="ctg en">🎟 ₫40,000 (~NT$50)</span><span class="ctg zh">🎟 ₫40,000（約NT$50）</span></div>
+        <div class="cm"><span class="ctg en">🕐 7:30–17:30 daily</span><span class="ctg zh">🕐 每天7:30–17:30</span><span class="ctg en">🎟 ₫40,000 (~NT$44)</span><span class="ctg zh">🎟 ₫40,000（約NT$44）</span></div>
         <a class="mb" href="https://maps.google.com/?cid=8996304053010199722" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
       </div>
     </div>
@@ -363,6 +372,7 @@ section[id]{scroll-margin-top:108px;}
     <div class="card">
       <div class="ci">
         <div class="cfl"><span class="cf">📚</span><span class="ct en">Book Street</span><span class="ct zh">書街</span></div>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cong_xa_Paris_va_nha_tho_Duc_Ba,_Q1,_TPHCM,_Viet_Nam_-_panoramio_(1).jpg?width=800" alt="Nguyen Van Binh Book Street" loading="lazy" onerror="this.style.display='none'">
         <div class="ctag en">Cultural</div><div class="ctag zh">文化</div>
       </div>
       <div class="cb">
@@ -372,6 +382,54 @@ section[id]{scroll-margin-top:108px;}
         <div class="cd zh">迷人的步行小巷兩旁林立書店、咖啡廳和文化攤位——是西貢學術界的最愛。瀏覽越南文學、享用咖啡，沉浸在充滿知性的氛圍中。清幽、有遮蔭，節奏輕鬆愜意。</div>
         <div class="cm"><span class="ctg en">🆓 Free to enter</span><span class="ctg zh">🆓 免費進入</span><span class="ctg en">📍 Near Notre-Dame Cathedral, D1</span><span class="ctg zh">📍 聖母聖殿附近，第1郡</span></div>
         <a class="mb" href="https://www.google.com/maps/search/Nguyen+Van+Binh+Book+Street+Ho+Chi+Minh+City/@10.7780,106.6997,17z" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🏮</span><span class="ct en">Thiên Hậu Pagoda</span><span class="ct zh">天后廟</span></div>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/20190923_Thien_Hau_Temple_front.jpg?width=800" alt="Thien Hau Pagoda" loading="lazy" onerror="this.style.display='none'">
+        <div class="ctag en">Chinatown</div><div class="ctag zh">唐人街</div>
+        <div class="crat">★ 4.6</div>
+      </div>
+      <div class="cb">
+        <div class="cn en">Thiên Hậu Pagoda (Mazu Temple)</div><div class="cn zh">天后廟（媽祖廟）</div>
+        <div class="czh">Chùa Bà Thiên Hậu</div>
+        <div class="cd en">Built around 1760 by the Cantonese community, this is the spiritual heart of Chợ Lớn — Saigon's Chinatown. Dedicated to Mazu, Goddess of the Sea, the temple is famous for its hanging incense coils and intricate roof carvings. Taiwanese visitors will feel instantly at home.</div>
+        <div class="cd zh">約建於1760年，由廣東社群所建，是西貢唐人街——堤岸——的信仰中心。供奉海神媽祖，以懸掛的盤香和精緻屋脊雕刻聞名。台灣旅客來到這裡會倍感親切。</div>
+        <div class="cm"><span class="ctg en">🆓 Free entry</span><span class="ctg zh">🆓 免費入場</span><span class="ctg en">📍 District 5</span><span class="ctg zh">📍 第5郡</span></div>
+        <a class="mb" href="https://www.google.com/maps/search/Thien+Hau+Pagoda+Ho+Chi+Minh+City/@10.7530,106.6611,17z" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🌆</span><span class="ct en">Nguyễn Huệ Walking Street</span><span class="ct zh">阮惠步行街</span></div>
+        <div class="ctag en">City Center</div><div class="ctag zh">市中心</div>
+      </div>
+      <div class="cb">
+        <div class="cn en">Nguyễn Huệ Walking Street</div><div class="cn zh">阮惠步行街</div>
+        <div class="czh">Phố Đi Bộ Nguyễn Huệ</div>
+        <div class="cd en">The vibrant heart of Ho Chi Minh City. Located in the city center, it offers a lively atmosphere with beautiful architecture, street performances, cafés, and stunning night views — a perfect place to experience the modern lifestyle and energy of Saigon.</div>
+        <div class="cd zh">胡志明市最具活力的核心地帶。位於市中心，擁有優美的建築、街頭表演、咖啡廳和迷人的夜景——是體驗西貢現代生活與城市能量的絕佳場所。</div>
+        <div class="cm"><span class="ctg en">🆓 Free</span><span class="ctg zh">🆓 免費</span><span class="ctg en">🌃 Best at night</span><span class="ctg zh">🌃 夜晚最美</span></div>
+        <a class="mb" href="https://maps.app.goo.gl/yH7Cipd7rhpvGeheA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🕳️</span><span class="ct en">Củ Chi Tunnels</span><span class="ct zh">古芝地道</span></div>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cu_Chi_Viet_Cong_Tunnels_(10037527296).jpg?width=800" alt="Cu Chi Tunnels" loading="lazy" onerror="this.style.display='none'">
+        <div class="ctag en">Half-Day Trip</div><div class="ctag zh">半日遊</div>
+      </div>
+      <div class="cb">
+        <div class="cn en">Củ Chi Tunnels</div><div class="cn zh">古芝地道</div>
+        <div class="czh">Địa Đạo Củ Chi</div>
+        <div class="cd en">A must-visit historical destination near Ho Chi Minh City. Visitors can explore the legendary underground tunnel network, discover wartime history, and optionally experience target shooting at the on-site shooting range under professional supervision.</div>
+        <div class="cd zh">胡志明市近郊不可錯過的歷史景點。遊客可探索傳奇的地下隧道網絡，了解戰爭歷史，並可選擇在專業人員監督下於現場射擊場體驗實彈射擊。</div>
+        <div class="cm"><span class="ctg en">⏱ Half-day tour</span><span class="ctg zh">⏱ 半日遊行程</span><span class="ctg en">📍 ~70km from city</span><span class="ctg zh">📍 距市區約70公里</span></div>
+        <a class="mb" href="https://www.google.com/maps/search/Cu+Chi+Tunnels/@11.1417,106.4628,13z" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
       </div>
     </div>
 
@@ -396,7 +454,7 @@ section[id]{scroll-margin-top:108px;}
         <div class="cfl"><span class="cf">🍜</span><span class="ct">Phở</span></div>
         <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chicken-pho-vietnamese-soup.JPG?width=600" alt="Pho" loading="lazy" onerror="this.style.display='none'">
         <div class="ctag gc en">Noodle Soup</div><div class="ctag gc zh">湯麵</div>
-        <div class="crat">₫60K–90K</div>
+        <div class="crat">₫60K–90K (NT$67–100)</div>
       </div>
       <div class="cb">
         <div class="cn en">Phở Hòa Pasteur</div><div class="cn zh">Phở Hòa Pasteur</div>
@@ -413,7 +471,7 @@ section[id]{scroll-margin-top:108px;}
         <div class="cfl"><span class="cf">🥖</span><span class="ct">Bánh Mì</span></div>
         <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Coda_Bakery_-_tofu_banh_mi_(24781790626).jpg?width=600" alt="Banh Mi" loading="lazy" onerror="this.style.display='none'">
         <div class="ctag gc en">Sandwich</div><div class="ctag gc zh">三明治</div>
-        <div class="crat">₫35K–60K</div>
+        <div class="crat">₫35K–60K (NT$39–67)</div>
       </div>
       <div class="cb">
         <div class="cn en">Bánh Mì Huynh Hoa</div><div class="cn zh">Bánh Mì Huynh Hoa</div>
@@ -429,7 +487,7 @@ section[id]{scroll-margin-top:108px;}
       <div class="ci">
         <div class="cfl"><span class="cf">🍚</span><span class="ct">Cơm Tấm</span></div>
         <div class="ctag gc en">Rice Dish</div><div class="ctag gc zh">飯類</div>
-        <div class="crat">₫50K–80K</div>
+        <div class="crat">₫50K–80K (NT$56–89)</div>
       </div>
       <div class="cb">
         <div class="cn en">Cơm Tấm Bà Ghiền</div><div class="cn zh">Cơm Tấm Bà Ghiền</div>
@@ -446,7 +504,7 @@ section[id]{scroll-margin-top:108px;}
         <div class="cfl"><span class="cf">🌮</span><span class="ct">Bánh Xèo</span></div>
         <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Banh_xeo_restaurant_on_Dinh_Cong_Trang_Street_(49355818807).jpg?width=600" alt="Banh Xeo" loading="lazy" onerror="this.style.display='none'">
         <div class="ctag gc en">Sizzling Crepe</div><div class="ctag gc zh">嗶嗶煎餅</div>
-        <div class="crat">₫80K–120K</div>
+        <div class="crat">₫80K–120K (NT$89–133)</div>
       </div>
       <div class="cb">
         <div class="cn en">Bánh Xèo 46A</div><div class="cn zh">Bánh Xèo 46A</div>
@@ -463,15 +521,15 @@ section[id]{scroll-margin-top:108px;}
         <div class="cfl"><span class="cf">🥗</span><span class="ct">Gỏi Cuốn</span></div>
         <img src="https://commons.wikimedia.org/wiki/Special:FilePath/East-asian-food-spring-rolls-3.jpg?width=600" alt="Goi Cuon" loading="lazy" onerror="this.style.display='none'">
         <div class="ctag gc en">Fresh Rolls</div><div class="ctag gc zh">生春捲</div>
-        <div class="crat">₫15K–25K</div>
+        <div class="crat">₫15K–25K (NT$17–28)</div>
       </div>
       <div class="cb">
         <div class="cn en">Gỏi Cuốn · Fresh Spring Rolls</div><div class="cn zh">越式生春捲</div>
         <div class="cv">越式生春捲 · Gỏi Cuốn</div>
         <div class="cd en">Translucent rice paper rolls packed with fresh prawns, pork, vermicelli, lettuce, and mint. Served with a hoisin-peanut dipping sauce. Light, healthy, and instantly loveable — the perfect starter. Available at almost every Vietnamese restaurant.</div>
         <div class="cd zh">半透明米紙包入新鮮蝦子、豬肉、米粉、萵苣和薄荷。搭配海鮮醬花生沾醬。清爽健康，讓人一口接一口——完美的前菜。幾乎每家越南餐廳都有供應。</div>
-        <div class="cw">📍 <span class="en">Available at most Vietnamese restaurants citywide</span><span class="zh">全市各越南餐廳幾乎都有供應</span></div>
-        <a class="mb" href="https://www.google.com/maps/search/Goi+Cuon+fresh+spring+rolls+Ho+Chi+Minh+City" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Find on Maps</span><span class="zh">地圖搜尋</span></a>
+        <div class="cw">📍 <span class="en">Bánh Xèo 46A, 46A Đinh Công Tráng, District 1</span><span class="zh">Bánh Xèo 46A，第1郡丁公壯街46A號</span></div>
+        <a class="mb" href="https://maps.google.com/?cid=5260223407053297133" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
       </div>
     </div>
 
@@ -480,7 +538,7 @@ section[id]{scroll-margin-top:108px;}
         <div class="cfl"><span class="cf">☕</span><span class="ct">Cà Phê</span></div>
         <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ca_Phe_Sua_Da.jpg?width=600" alt="Vietnamese Coffee" loading="lazy" onerror="this.style.display='none'">
         <div class="ctag gc en">Coffee</div><div class="ctag gc zh">咖啡</div>
-        <div class="crat">₫25K–60K</div>
+        <div class="crat">₫25K–60K (NT$28–67)</div>
       </div>
       <div class="cb">
         <div class="cn en">Vietnamese Coffee</div><div class="cn zh">越南咖啡</div>
@@ -489,6 +547,55 @@ section[id]{scroll-margin-top:108px;}
         <div class="cd zh">越南的國民飲料。深焙羅布斯塔咖啡慢慢滴入煉乳，倒入冰塊。比濃縮咖啡更濃、比拿鐵更甜。也要試試Cà Phê Dừa（椰子咖啡）——濃郁、冰涼、讓人上癮。</div>
         <div class="cw">📍 <span class="en">The Workshop Coffee, 27 Ngô Đức Kế, District 1</span><span class="zh">第1郡吳德繼街27號 The Workshop Coffee</span></div>
         <a class="mb" href="https://maps.google.com/?cid=8864834756804505306" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🍲</span><span class="ct">Hủ Tiếu</span></div>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/H%E1%BB%A7_ti%E1%BA%BFu_Nam_Vang_gi%C3%B2_2.jpg?width=600" alt="Hu Tieu Nam Vang" loading="lazy" onerror="this.style.display='none'">
+        <div class="ctag gc en">Noodle Soup</div><div class="ctag gc zh">湯麵</div>
+        <div class="crat">₫100K–200K (NT$111–222)</div>
+      </div>
+      <div class="cb">
+        <div class="cn en">Hủ Tiếu Nam Vang</div><div class="cn zh">金邊粿條</div>
+        <div class="cv">Hủ Tiếu Nam Vang · Michelin Guide recommended</div>
+        <div class="cd en">One of Saigon's most iconic noodle dishes. Inspired by Cambodian and Chinese culinary traditions, it features chewy rice noodles with shrimp, pork, and minced meat in a flavorful broth — enjoyed wet or dry. Hủ Tiếu Hồng Phát is recommended by the Michelin Guide.</div>
+        <div class="cd zh">西貢最具代表性的麵食之一。融合柬埔寨與華人飲食傳統，Q彈米粉搭配蝦仁、豬肉和肉末，湯底鮮美——可選湯麵或乾拌。Hủ Tiếu Hồng Phát獲米其林指南推薦。</div>
+        <div class="cw">📍 <span class="en">Hủ Tiếu Hồng Phát</span><span class="zh">Hủ Tiếu Hồng Phát</span></div>
+        <a class="mb" href="https://maps.app.goo.gl/i5VASb5MhJR1drR16" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🍢</span><span class="ct en">Bánh Mì Xíu Mại</span><span class="ct zh">肉丸法包</span></div>
+        <div class="ctag gc en">Late-Night Street Food</div><div class="ctag gc zh">深夜小吃</div>
+        <div class="crat">₫25K–30K (NT$28–33)</div>
+      </div>
+      <div class="cb">
+        <div class="cn en">Bánh Mì Xíu Mại Chén Đèn Dầu</div><div class="cn zh">Bánh Mì Xíu Mại Chén Đèn Dầu</div>
+        <div class="cv">Da Lat–style meatball sandwich</div>
+        <div class="cd en">A late-night street-food stall in District 3 known for Da Lat–style bánh mì xíu mại (Vietnamese meatball sandwich). It draws locals and night owls with comforting bowls of pork meatballs. The stall operates mainly through the night, from 4PM to 5AM — a nostalgic slice of Saigon's sidewalk dining culture.</div>
+        <div class="cd zh">第3郡的深夜街頭小吃攤，以大叻風味的肉丸法國麵包聞名。溫暖的豬肉丸子小碗吸引在地人和夜貓子前來。攤位主要在夜間營業，從下午4點到凌晨5點——是西貢路邊飲食文化的懷舊一頁。</div>
+        <div class="cw">📍 <span class="en">District 3 · Open 4PM–5AM</span><span class="zh">第3郡 · 營業時間16:00–05:00</span></div>
+        <a class="mb" href="https://maps.app.goo.gl/24RdvUhhbaerHKGw9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🍛</span><span class="ct en">Huế Cuisine</span><span class="ct zh">順化料理</span></div>
+        <div class="ctag gc en">Central Vietnam</div><div class="ctag gc zh">越南中部</div>
+        <div class="crat">₫200K–300K (NT$222–333)</div>
+      </div>
+      <div class="cb">
+        <div class="cn en">Nhà Hàng Góc Huế</div><div class="cn zh">Nhà Hàng Góc Huế</div>
+        <div class="cv">Imperial Huế dining experience</div>
+        <div class="cd en">Experience the finest of Central Vietnam's imperial culinary heritage, in a space that captures the spirit of the ancient capital of Huế — without having to travel all the way to Central Vietnam. A refined choice for a special group dinner.</div>
+        <div class="cd zh">在充滿古都順化氛圍的空間裡，品味越南中部最精緻的皇家飲食文化遺產——不必親自跑一趟越南中部。是團體聚餐的優雅選擇。</div>
+        <div class="cw">📍 <span class="en">Góc Huế Restaurant</span><span class="zh">Góc Huế餐廳</span></div>
+        <a class="mb" href="https://maps.app.goo.gl/SwsrbbSDHpdF1Z4x5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
       </div>
     </div>
 
@@ -514,6 +621,124 @@ section[id]{scroll-margin-top:108px;}
 </div>
 </section>
 
+<!-- CHINATOWN FOOD FOR NEWCOMERS -->
+<section class="sec" id="chinatown">
+<div class="wrap">
+  <div class="sh rv">
+    <div class="ey"><span class="en">New to Vietnamese Food?</span><span class="zh">還不熟悉越南菜？</span></div>
+    <h2 class="st2 en">Chinatown Flavors, <em>Familiar to Taiwan</em></h2>
+    <h2 class="st2 zh">唐人街風味，<em>熟悉的家鄉味</em></h2>
+    <p class="sl2 en">If you're not used to Vietnamese food yet, here are restaurants in Chinatown (Chợ Lớn) carrying the flavors of Cantonese, Teochew, Hokkien, and Hakka communities in Saigon — tastes that may feel similar to home in Taiwan.</p>
+    <p class="sl2 zh">如果你還不太習慣越南菜，這裡推薦幾家位於唐人街（堤岸）的餐廳，傳承了西貢廣東、潮州、福建、客家族群的飲食文化——口味可能讓你想起台灣的家鄉味。</p>
+  </div>
+  <div class="g3 rv">
+
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🥘</span><span class="ct en">Hakka Cuisine</span><span class="ct zh">客家料理</span></div>
+        <div class="ctag gc en">Since 1955</div><div class="ctag gc zh">創立於1955年</div>
+        <div class="crat">₫100K–200K (NT$111–222)</div>
+      </div>
+      <div class="cb">
+        <div class="cn en">Tiệm Cơm Truyền Ký</div><div class="cn zh">傳記飯店</div>
+        <div class="cv">客家風味 · Hakka flavor since 1955</div>
+        <div class="cd en">A Chợ Lớn institution serving traditional Hakka (客家) flavors since 1955. A taste of heritage cooking passed down through generations of the Hakka community in Saigon.</div>
+        <div class="cd zh">堤岸的老字號，自1955年起傳承傳統客家風味。是西貢客家族群世代相傳的家鄉味道。</div>
+        <div class="cw">📍 <span class="en">Tiệm Cơm Truyền Ký, Chợ Lớn</span><span class="zh">傳記飯店，堤岸</span></div>
+        <a class="mb" href="https://maps.app.goo.gl/ar7f17988StBzqAC7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🍳</span><span class="ct en">Chinese Stir-Fry</span><span class="ct zh">中式熱炒</span></div>
+        <div class="ctag gc en">Hidden Gem</div><div class="ctag gc zh">隱藏美味</div>
+        <div class="crat">₫100K–200K (NT$111–222)</div>
+      </div>
+      <div class="cb">
+        <div class="cn en">138 Asian Cuisine</div><div class="cn zh">138 Asian Cuisine</div>
+        <div class="cv">Singapore & Malaysia-trained chef</div>
+        <div class="cd en">An affordable Chinese stir-fry spot tucked in the middle of Chợ Lớn — possibly one of the best-value, highest-quality options in the area. The owner-chef spent over 10 years cooking in Singapore and Malaysia, bringing distinctive flavors to every dish.</div>
+        <div class="cd zh">隱身堤岸中心的平價中式熱炒店——可能是這一帶CP值與品質最高的選擇之一。老闆兼主廚曾在新加坡和馬來西亞掌廚超過10年，風味獨樹一幟。</div>
+        <div class="cw">📍 <span class="en">138 Asian Cuisine, Chợ Lớn</span><span class="zh">138 Asian Cuisine，堤岸</span></div>
+        <a class="mb" href="https://maps.app.goo.gl/7thBYpmPBtijvves5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🍲</span><span class="ct en">Mala Hotpot</span><span class="ct zh">麻辣燙</span></div>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ma_La_Tang_Malatang_Chinese_hot_soup_noodle_Shinjuku_Tokyo_麻辣烫.jpg?width=600" alt="Mala Hotpot" loading="lazy" onerror="this.style.display='none'">
+        <div class="ctag gc en">麻辣燙</div><div class="ctag gc zh">麻辣燙</div>
+        <div class="crat">₫200K–300K (NT$222–333)</div>
+      </div>
+      <div class="cb">
+        <div class="cn en">Dragon Hotpot Vietnam</div><div class="cn zh">Dragon Hotpot 越南</div>
+        <div class="cv">麻辣燙 · Just like home in Taiwan</div>
+        <div class="cd en">A model similar to Taiwan's mala tang — pick your own ingredients, and the kitchen cooks them into a spicy, numbing bowl (麻辣燙). Two convenient locations: Trần Quang Khải (D1) is great for first-time visitors; Cao Thắng (D3) pairs well with a Chợ Lớn Chinatown food tour.</div>
+        <div class="cd zh">模式類似台灣麻辣燙——自選食材，廚房現場烹製成一碗麻辣燙。兩個方便的地點：陳光啟街（第1郡）適合初次造訪者；高勝街（第3郡）適合搭配堤岸唐人街美食之旅。</div>
+        <div class="cw">📍 <span class="en">Trần Quang Khải, D1 / Cao Thắng, D3</span><span class="zh">第1郡陳光啟街／第3郡高勝街</span></div>
+        <div class="cm" style="margin-bottom:0;">
+          <a class="mb" href="https://maps.app.goo.gl/3XTpZhBCeCFFF2ZX6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">D1 Branch</span><span class="zh">第1郡分店</span></a>
+        </div>
+        <a class="mb" style="margin-top:8px;" href="https://maps.app.goo.gl/frujxTPwJXsnJZoM9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">D3 Branch (Chợ Lớn Tour)</span><span class="zh">第3郡分店（堤岸食旅）</span></a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- DESSERT & CAFE -->
+<section class="sec bg" id="dessert">
+<div class="wrap">
+  <div class="sh rv">
+    <div class="ey"><span class="en">Dessert & Cafe</span><span class="zh">甜點與咖啡</span></div>
+    <h2 class="st2 en">Sweet Stops &amp; <em>Coffee Breaks</em></h2>
+    <h2 class="st2 zh">甜點與<em>咖啡時光</em></h2>
+    <p class="sl2 en">When the Saigon heat hits, these are the spots Daisy goes to cool down.</p>
+    <p class="sl2 zh">當西貢的暑氣襲來，這些是Daisy會去消暑的地方。</p>
+  </div>
+  <div class="g2 rv">
+
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🍨</span><span class="ct en">Gelato</span><span class="ct zh">義式冰淇淋</span></div>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Two_Roosters_Ice_Cream_cups.jpg?width=600" alt="Gelato" loading="lazy" onerror="this.style.display='none'">
+        <div class="ctag gc en">Premium Gelato</div><div class="ctag gc zh">頂級手作冰淇淋</div>
+        <div class="crat">₫100K–250K (NT$111–278)</div>
+      </div>
+      <div class="cb">
+        <div class="cn en">Afrocado</div><div class="cn zh">Afrocado</div>
+        <div class="cv">Premium Handcrafted Gelato & Dessert</div>
+        <div class="cd en">Perfect for the middle of a hot Saigon summer day — an amazing handcrafted gelato experience with premium, carefully made flavors. One of the best dessert stops in the city for cooling down between sights.</div>
+        <div class="cd zh">非常適合在西貢炎熱的夏日午後享用——令人驚艷的手作義式冰淇淋體驗，風味精緻講究。是市區景點之間消暑歇腳的絕佳甜點選擇。</div>
+        <div class="cw">📍 <span class="en">Afrocado</span><span class="zh">Afrocado</span></div>
+        <a class="mb" href="https://maps.app.goo.gl/mV4sPou1AiLoytfn6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🥥</span><span class="ct en">Coconut Coffee</span><span class="ct zh">椰子咖啡</span></div>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ca_Phe_Sua_Da.jpg?width=600" alt="Cong Ca Phe Coconut Coffee" loading="lazy" onerror="this.style.display='none'">
+        <div class="ctag gc en">Retro Vietnamese Style</div><div class="ctag gc zh">復古越南風</div>
+        <div class="crat">₫30K–100K (NT$33–111)</div>
+      </div>
+      <div class="cb">
+        <div class="cn en">Cộng Cà Phê</div><div class="cn zh">Cộng Cà Phê</div>
+        <div class="cv">One of the best cafés in Vietnam</div>
+        <div class="cd en">One of the best café chains in Vietnam. This Yersin branch is designed in a nostalgic, subsidy-era style, recreating the look of old Hanoi in the heart of Saigon. Their signature Coconut Coffee is well worth trying.</div>
+        <div class="cd zh">越南最棒的連鎖咖啡品牌之一。這間Yersin分店以懷舊的時期裝潢設計，在西貢市中心重現舊河內的氛圍。招牌椰子咖啡絕對值得一試。</div>
+        <div class="cw">📍 <span class="en">Cộng Cà Phê, Yersin Branch</span><span class="zh">Cộng Cà Phê，Yersin分店</span></div>
+        <a class="mb" href="https://maps.app.goo.gl/H87VEWcJ8nzYNmgE6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
 <!-- TRANSPORT -->
 <section class="sec" id="transport">
 <div class="wrap">
@@ -524,7 +749,7 @@ section[id]{scroll-margin-top:108px;}
   </div>
   <div class="tg rv">
     <div class="tc">
-      <div class="tci">📱</div>
+      <div class="brand-row"><span class="brand-chip bc-grab">Grab</span></div>
       <div class="tcn">Grab</div>
       <div class="tcs en">Recommended #1 for every ride</div><div class="tcs zh">每次出行的首選</div>
       <ul class="tcl">
@@ -535,13 +760,17 @@ section[id]{scroll-margin-top:108px;}
       </ul>
     </div>
     <div class="tc">
-      <div class="tci">🚕</div>
+      <div class="brand-row">
+        <span class="brand-chip bc-vinasun">VINASUN</span>
+        <span class="brand-chip bc-mailinh">MAI LINH</span>
+      </div>
       <div class="tcn en">Metered Taxi</div><div class="tcn zh">計程車</div>
       <div class="tcs en">When Grab isn't available</div><div class="tcs zh">Grab叫不到時的替代</div>
       <ul class="tcl">
         <li><span class="en">Only use Vinasun (white) or Mai Linh (green)</span><span class="zh">只搭Vinasun（白色）或Mai Linh（綠色）</span></li>
         <li><span class="en">Insist the meter is on from the start</span><span class="zh">上車後立即要求開計費錶</span></li>
         <li><span class="en">Avoid drivers who approach you first</span><span class="zh">避免主動攬客的司機</span></li>
+        <li><span class="en">Also reliable: Xanh SM (electric green taxi)</span><span class="zh">也很可靠：Xanh SM（綠色電動計程車）</span></li>
       </ul>
     </div>
     <div class="tc">
@@ -603,12 +832,12 @@ section[id]{scroll-margin-top:108px;}
       <tr><td><span class="en">Hello</span><span class="zh">打招呼</span></td><td>Xin chào</td><td><span class="pe en">sin · chow</span><span class="pz zh">「新超」xīn-chāo</span></td><td><span class="en">Hello</span><span class="zh">你好</span></td></tr>
       <tr><td><span class="en">Thank you</span><span class="zh">道謝</span></td><td>Cảm ơn</td><td><span class="pe en">gam · uhn</span><span class="pz zh">「感恩」gǎn-ēn</span></td><td><span class="en">Thank you</span><span class="zh">謝謝</span></td></tr>
       <tr><td><span class="en">Sorry</span><span class="zh">道歉</span></td><td>Xin lỗi</td><td><span class="pe en">sin · loy</span><span class="pz zh">「新羅意」xīn-luó-yì</span></td><td><span class="en">I'm sorry</span><span class="zh">對不起</span></td></tr>
-      <tr><td><span class="en">How much?</span><span class="zh">問價格</span></td><td>Bao nhiêu?</td><td><span class="pe en">bow · nyew?</span><span class="pz zh">「包呢？」bāo-ne?</span></td><td><span class="en">How much?</span><span class="zh">多少錢？</span></td></tr>
-      <tr><td><span class="en">Too expensive!</span><span class="zh">殺價</span></td><td>Đắt quá!</td><td><span class="pe en">dat · qwa!</span><span class="pz zh">「打哇！」dǎ-wā</span></td><td><span class="en">Too expensive!</span><span class="zh">太貴了！</span></td></tr>
-      <tr><td><span class="en">Delicious!</span><span class="zh">稱讚</span></td><td>Ngon quá!</td><td><span class="pe en">ngon · qwa!</span><span class="pz zh">「翁哇！」wēng-wā</span></td><td><span class="en">Delicious!</span><span class="zh">好吃！</span></td></tr>
+      <tr><td><span class="en">How much?</span><span class="zh">問價格</span></td><td>Bao nhiêu?</td><td><span class="pe en">bow · nyew?</span><span class="pz zh">「包妞？」bāo-niū?</span></td><td><span class="en">How much?</span><span class="zh">多少錢？</span></td></tr>
+      <tr><td><span class="en">Too expensive!</span><span class="zh">殺價</span></td><td>Mắc quá!</td><td><span class="pe en">mac · qwa!</span><span class="pz zh">「麻瓜！」má-guā</span></td><td><span class="en">Too expensive!</span><span class="zh">太貴了！</span></td></tr>
+      <tr><td><span class="en">Delicious!</span><span class="zh">稱讚</span></td><td>Ngon quá!</td><td><span class="pe en">ngon · qwa!</span><span class="pz zh">「農哇！」nóng-wā</span></td><td><span class="en">Delicious!</span><span class="zh">好吃！</span></td></tr>
       <tr><td><span class="en">Not spicy</span><span class="zh">不要辣</span></td><td>Không cay</td><td><span class="pe en">khome · guy</span><span class="pz zh">「空蓋」kōng-gài</span></td><td><span class="en">No spice please</span><span class="zh">不要辣</span></td></tr>
-      <tr><td><span class="en">Excuse me!</span><span class="zh">叫服務員</span></td><td>Em ơi!</td><td><span class="pe en">em · oy!</span><span class="pz zh">「鴯哦！」ér-ō</span></td><td><span class="en">Excuse me (to staff)</span><span class="zh">不好意思！</span></td></tr>
-      <tr><td><span class="en">Bill please</span><span class="zh">結帳</span></td><td>Tính tiền!</td><td><span class="pe en">ting · tyen!</span><span class="pz zh">「定天！」dìng-tiān</span></td><td><span class="en">Check, please</span><span class="zh">買單！</span></td></tr>
+      <tr><td><span class="en">Excuse me!</span><span class="zh">叫服務員</span></td><td>Em ơi!</td><td><span class="pe en">em · oy!</span><span class="pz zh">「M-喔！」ér-ō</span></td><td><span class="en">Excuse me (to staff)</span><span class="zh">不好意思！</span></td></tr>
+      <tr><td><span class="en">Bill please</span><span class="zh">結帳</span></td><td>Tính tiền!</td><td><span class="pe en">ting · tyen!</span><span class="pz zh">「頂點！」dǐng-diǎn</span></td><td><span class="en">Check, please</span><span class="zh">買單！</span></td></tr>
     </tbody>
   </table>
   </div>
@@ -650,7 +879,7 @@ section[id]{scroll-margin-top:108px;}
     <div class="nc">
       <div class="nh g"><i class="nhi">💱</i><h4><span class="en">Currency & Payments</span><span class="zh">貨幣與付款</span></h4></div>
       <ul class="nb">
-        <li><span class="en">Vietnamese Đồng (₫) · 1 TWD ≈ 1,100–1,200 ₫</span><span class="zh">越南盾（₫）· 1台幣 ≈ 1,100–1,200越南盾</span></li>
+        <li><span class="en">Vietnamese Đồng (₫) · 1 TWD ≈ 900 ₫</span><span class="zh">越南盾（₫）· 1台幣 ≈ 900越南盾</span></li>
         <li><span class="en">Street food and markets: cash only</span><span class="zh">街邊小吃和市場：只收現金</span></li>
         <li><span class="en">Restaurants and malls: cards increasingly accepted</span><span class="zh">餐廳和購物中心：越來越多接受刷卡</span></li>
         <li><span class="en">Best ATMs: Vietcombank or BIDV in the city</span><span class="zh">最佳ATM：市區Vietcombank或BIDV</span></li>
@@ -663,7 +892,7 @@ section[id]{scroll-margin-top:108px;}
       <ul class="nb">
         <li><strong class="en">Buy a SIM at the airport on arrival, or in Taiwan before you depart</strong><strong class="zh">抵達後在機場購買SIM卡，或出發前在台灣先辦好</strong></li>
         <li><span class="en">Best networks: Viettel, Vinaphone, Mobifone</span><span class="zh">推薦電信商：Viettel、Vinaphone、Mobifone</span></li>
-        <li><span class="en">7-day unlimited data: ₫80K–150K (~NT$100–190)</span><span class="zh">7天無限上網：₫80K–150K（約NT$100–190）</span></li>
+        <li><span class="en">7-day unlimited data: ₫80K–150K (~NT$89–167)</span><span class="zh">7天無限上網：₫80K–150K（約NT$89–167）</span></li>
         <li><span class="en">Passport required to register your SIM</span><span class="zh">辦卡需出示護照</span></li>
         <li><span class="en">Download Grab + Google Maps offline before leaving Taiwan</span><span class="zh">出發前下載Grab + Google Maps離線地圖</span></li>
       </ul>
