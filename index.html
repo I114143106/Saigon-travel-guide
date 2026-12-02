@@ -117,6 +117,22 @@ section[id]{scroll-margin-top:108px;}
 .mb:hover{background:#1a3a5c;}
 .mb svg{width:12px;height:12px;fill:#fff;flex-shrink:0;}
 
+/* NEW BADGE */
+.new-label{position:absolute;bottom:11px;left:11px;z-index:5;display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#E8192C 0%,#ff5c6e 100%);color:#fff;font-size:.6rem;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;padding:4px 11px;border-radius:100px;box-shadow:0 2px 10px rgba(232,25,44,.55);animation:newPulse 2.5s ease-in-out infinite;}
+@keyframes newPulse{0%,100%{box-shadow:0 2px 10px rgba(232,25,44,.5);}50%{box-shadow:0 2px 18px rgba(232,25,44,.85);}}
+
+/* SPA SECTION */
+.spa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px;}
+
+/* VND TABLE */
+.vnd-tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:.74rem;border-radius:8px;overflow:hidden;}
+.vnd-tbl thead th{background:var(--d);color:#fff;padding:7px 10px;text-align:left;font-weight:700;font-size:.62rem;letter-spacing:.8px;text-transform:uppercase;}
+.vnd-tbl tbody tr:nth-child(odd){background:#fff;}
+.vnd-tbl tbody tr:nth-child(even){background:#faf8f3;}
+.vnd-tbl td{padding:7px 10px;border-bottom:1px solid #ede8df;vertical-align:middle;}
+.vnd-tbl td:nth-child(2){font-weight:800;color:var(--ink);}
+.vnd-tbl td:nth-child(3){color:#1E7A5E;font-weight:700;}
+
 /* TRANSPORT */
 .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-bottom:36px;}
 .tc{background:var(--wh);border:1px solid var(--bd);border-radius:var(--ra);padding:22px;box-shadow:var(--s1);border-top:3px solid var(--r);}
@@ -233,6 +249,7 @@ section[id]{scroll-margin-top:108px;}
   <a class="ns-item" href="#food"><span class="ns-ic">🍜</span><span class="en">Food</span><span class="zh">美食</span></a>
   <a class="ns-item" href="#chinatown"><span class="ns-ic">🏮</span><span class="en">Chinatown</span><span class="zh">唐人街</span></a>
   <a class="ns-item" href="#dessert"><span class="ns-ic">🍨</span><span class="en">Dessert</span><span class="zh">甜點</span></a>
+  <a class="ns-item" href="#spa"><span class="ns-ic">🛁</span><span class="en">Spa</span><span class="zh">SPA</span></a>
   <a class="ns-item" href="#transport"><span class="ns-ic">🚗</span><span class="en">Transport</span><span class="zh">交通</span></a>
   <a class="ns-item" href="#culture"><span class="ns-ic">🗣️</span><span class="en">Culture</span><span class="zh">文化</span></a>
   <a class="ns-item" href="#notices"><span class="ns-ic">⚠️</span><span class="en">Notices</span><span class="zh">須知</span></a>
@@ -328,8 +345,8 @@ section[id]{scroll-margin-top:108px;}
       <div class="cb">
         <div class="cn en">Bến Thành Market</div><div class="cn zh">濱城市場</div>
         <div class="czh">Chợ Bến Thành</div>
-        <div class="cd en">Saigon's most iconic covered market — souvenirs, spices, local snacks, and street food all under one roof. A perfect first stop to absorb the city's energy. Opening prices are typically 2–3× the final price, so bargain confidently.</div>
-        <div class="cd zh">西貢最具代表性的室內市場——紀念品、香料、在地小吃和街頭美食一站購齊。感受城市活力的完美第一站。開口價通常是最終成交價的2–3倍，大膽殺價！</div>
+        <div class="cd en">Saigon's most iconic covered market — souvenirs, spices, local snacks, and street food all under one roof. A perfect first stop to absorb the city's energy. <strong style="color:#C41E3A;">⚠️ Daisy's warning:</strong> This market is a known tourist trap. Vendors heavily inflate prices for foreigners — the fair price is often <strong>less than half</strong> the opening ask. Never pay the first price. Bargain firmly and walk away if needed; they will call you back.</div>
+        <div class="cd zh">西貢最具代表性的室內市場——紀念品、香料、在地小吃和街頭美食一站購齊。感受城市活力的完美第一站。<strong style="color:#C41E3A;">⚠️ Daisy提醒：</strong>這裡是著名的觀光客陷阱，攤販對外國人開價極高。公道價格往往<strong>不到開口價的一半</strong>，絕對不要接受第一個報價。大膽殺價，必要時轉身離開——他們會叫你回去的。</div>
         <div class="cm"><span class="ctg en">🆓 Free entry</span><span class="ctg zh">🆓 免費入場</span><span class="ctg en">🕐 Until 18:00</span><span class="ctg zh">🕐 營業至18:00</span></div>
         <a class="mb" href="https://maps.google.com/?cid=10190288580948819760" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
       </div>
@@ -449,6 +466,82 @@ section[id]{scroll-margin-top:108px;}
     <p class="sl2 zh">這些是Daisy帶台灣朋友去的地方——永遠充滿在地人、永遠好吃、永遠實惠。</p>
   </div>
   <div class="g3 rv">
+
+    <!-- NEW: Bò Kho Gánh -->
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🍲</span><span class="ct en">Beef Stew</span><span class="ct zh">越式燉牛肉</span></div>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bo_kho_Vietnamese_beef_stew.jpg?width=800" alt="Bo Kho beef stew" loading="lazy" onerror="this.style.display='none'">
+        <div class="ctag gc en">Michelin Bib Gourmand</div><div class="ctag gc zh">米其林必比登</div>
+        <div class="crat">₫50K–80K (NT$56–89)</div>
+        <div class="new-label"><span class="en">🆕 NEW</span><span class="zh">🆕 新增</span></div>
+      </div>
+      <div class="cb">
+        <div class="cn en">Bò Kho Gánh</div><div class="cn zh">Bò Kho Gánh（扁擔牛肉燉）</div>
+        <div class="cv">Beef Stew Since 1975 · Michelin Bib Gourmand</div>
+        <div class="cd en">A legendary street stall that's been simmering since 1975 — now honored with a Michelin Bib Gourmand. Slow-cooked beef brisket and tendon in a rich, aromatic lemongrass-star anise broth. Served with crusty baguette for dipping. Pure Saigon soul in a bowl.</div>
+        <div class="cd zh">1975年開始營業的傳奇攤位，現獲米其林必比登肯定。慢燉牛腩與牛筋，湯頭以檸檬草和八角提香，濃醇芬芳。搭配酥脆法棍沾湯，是道道地地的西貢靈魂料理。</div>
+        <div class="cw">📍 <span class="en">Hẻm 76 Võ Thị Sáu, District 3</span><span class="zh">第3郡武氏六街76巷</span></div>
+        <a class="mb" href="https://maps.app.goo.gl/zzrMV8cMfXME7Lx87" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
+
+    <!-- NEW: Bò Né Bà Nũi -->
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🥩</span><span class="ct en">Sizzling Beef</span><span class="ct zh">鐵板牛肉</span></div>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bo_ne_Vietnam_breakfast.jpg?width=800" alt="Bo Ne sizzling beef plate" loading="lazy" onerror="this.style.display='none'">
+        <div class="ctag gc en">Breakfast Special</div><div class="ctag gc zh">早餐特色</div>
+        <div class="crat">₫60K–90K (NT$67–100)</div>
+        <div class="new-label"><span class="en">🆕 NEW</span><span class="zh">🆕 新增</span></div>
+      </div>
+      <div class="cb">
+        <div class="cn en">Bò Né Bà Nũi</div><div class="cn zh">Bò Né Bà Nũi（鐵板牛肉早餐）</div>
+        <div class="cv">Sizzling Hot Plate Breakfast</div>
+        <div class="cd en">Saigon's most exciting breakfast: marinated beef and sunny-side eggs sizzling furiously on a cast-iron plate, served with fresh baguette, pâté, and pickled vegetables. The crackling sound and rising steam signal something extraordinary. Best enjoyed before 9 AM.</div>
+        <div class="cd zh">西貢最過癮的早餐：醃製牛肉和荷包蛋在鑄鐵板上嘶嘶作響，配上新鮮法棍、豬肝醬和醃菜。那滋滋聲與蒸騰的熱氣，預告著不凡的一餐。建議9點前來享用。</div>
+        <div class="cw">📍 <span class="en">Bò Né Bà Nũi, District 1</span><span class="zh">第1郡 Bò Né Bà Nũi</span></div>
+        <a class="mb" href="https://maps.app.goo.gl/WsxzkzyuBD4zAW7v6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
+
+    <!-- NEW: Cơm Gà Đông Nguyên -->
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🍗</span><span class="ct en">Chicken Rice</span><span class="ct zh">雞飯</span></div>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hainanese_chicken_rice.jpg?width=800" alt="Hainanese Chicken Rice" loading="lazy" onerror="this.style.display='none'">
+        <div class="ctag gc en">Chinatown Classic · Since 1945</div><div class="ctag gc zh">唐人街經典 · 1945年創立</div>
+        <div class="crat">₫50K–80K (NT$56–89)</div>
+        <div class="new-label"><span class="en">🆕 NEW</span><span class="zh">🆕 新增</span></div>
+      </div>
+      <div class="cb">
+        <div class="cn en">Cơm Gà Đông Nguyên</div><div class="cn zh">東源雞飯（Cơm Gà Đông Nguyên）</div>
+        <div class="cv">Chinatown Chicken Rice · Cơm Gà · Since 1945</div>
+        <div class="cd en">An 80-year-old Chinatown institution in District 5, beloved by generations of Saigonese. Silky poached or roasted chicken over fragrant pandan-scented rice, served with ginger-scallion sauce and clear broth. A taste of Saigon's Chinese heritage, unchanged for decades.</div>
+        <div class="cd zh">第5郡唐人街80年老字號，幾代西貢人的回憶。嫩滑的白切雞或燒雞配上班蘭香米飯，佐以薑蔥醬汁和清湯。品嘗西貢華人文化的滋味，數十年如一日。</div>
+        <div class="cw">📍 <span class="en">Cơm Gà Đông Nguyên, District 5 (Chinatown)</span><span class="zh">第5郡（唐人街）東源雞飯</span></div>
+        <a class="mb" href="https://maps.app.goo.gl/WyiZ1NNrfPcF4oCh7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
+
+    <!-- NEW: Bánh Canh Cua 87 -->
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🦀</span><span class="ct en">Crab Noodle</span><span class="ct zh">螃蟹湯麵</span></div>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Banh_canh_cua.jpg?width=800" alt="Banh Canh Cua crab noodle soup" loading="lazy" onerror="this.style.display='none'">
+        <div class="ctag gc en">Crab Noodle Soup</div><div class="ctag gc zh">螃蟹粗米粉湯</div>
+        <div class="crat">₫60K–100K (NT$67–111)</div>
+        <div class="new-label"><span class="en">🆕 NEW</span><span class="zh">🆕 新增</span></div>
+      </div>
+      <div class="cb">
+        <div class="cn en">Bánh Canh Cua 87</div><div class="cn zh">Bánh Canh Cua 87（螃蟹粗米粉）</div>
+        <div class="cv">Crab Thick Noodle Soup · Bánh Canh Cua</div>
+        <div class="cd en">A beloved local staple: thick udon-like rice noodles in a golden crab broth, topped with crab meat, crab roe, pork, and quail eggs. The broth is rich, slightly gelatinous, and deeply savory. A hearty bowl that locals queue for every morning.</div>
+        <div class="cd zh">深受在地人喜愛的家常料理：烏龍麵般的粗米粉泡在金黃螃蟹濃湯中，上面鋪滿蟹肉、蟹膏、豬肉和鵪鶉蛋。湯頭濃郁、微稠、鮮味十足。每天早晨都有在地人大排長龍的美味。</div>
+        <div class="cw">📍 <span class="en">Bánh Canh Cua 87, District 1</span><span class="zh">第1郡 Bánh Canh Cua 87</span></div>
+        <a class="mb" href="https://maps.app.goo.gl/m42nJ22NQNzZQD9d9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
 
     <div class="card">
       <div class="ci">
@@ -690,6 +783,25 @@ section[id]{scroll-margin-top:108px;}
   </div>
   <div class="g2 rv">
 
+    <!-- NEW: MZ COFFEE -->
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🥭</span><span class="ct en">Mango Bingsu</span><span class="ct zh">芒果冰</span></div>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mango_bingsu.jpg?width=800" alt="Mango Bingsu" loading="lazy" onerror="this.style.display='none'">
+        <div class="ctag gc en">Dessert Café · Thảo Điền</div><div class="ctag gc zh">甜點咖啡館 · 草田區</div>
+        <div class="crat">₫80K–150K (NT$89–167)</div>
+        <div class="new-label"><span class="en">🆕 NEW</span><span class="zh">🆕 新增</span></div>
+      </div>
+      <div class="cb">
+        <div class="cn en">MZ COFFEE</div><div class="cn zh">MZ COFFEE</div>
+        <div class="cv">Mango Bingsu + Coconut Coffee · Thảo Điền</div>
+        <div class="cd en">A hidden gem near the expat haven of Thảo Điền. Known for its stunning mango bingsu — mountains of shaved milk ice crowned with fresh mango — and a creamy coconut coffee that pairs perfectly. A beautiful escape from the Saigon heat with a relaxed, tropical atmosphere.</div>
+        <div class="cd zh">藏身在草田區（Thảo Điền）的隱藏版甜點店。招牌芒果冰刨絕對令人驚艷——如山的細緻牛奶刨冰上鋪滿新鮮芒果，搭配一杯濃郁椰子咖啡，完美抗暑組合。熱帶風情的悠閒空間，逃離西貢暑氣的絕佳去處。</div>
+        <div class="cw">📍 <span class="en">MZ Coffee, Thảo Điền area, District 2 / Thu Duc</span><span class="zh">第2郡草田區（Thảo Điền）MZ Coffee</span></div>
+        <a class="mb" href="https://maps.app.goo.gl/ugMeECWWxRzXUA518" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
+
     <div class="card">
       <div class="ci">
         <div class="cfl"><span class="cf">🍨</span><span class="ct en">Gelato</span><span class="ct zh">義式冰淇淋</span></div>
@@ -738,6 +850,60 @@ section[id]{scroll-margin-top:108px;}
         <div class="cd zh">越南的國民飲料。深焙羅布斯塔咖啡慢慢滴入煉乳，倒入冰塊。比濃縮咖啡更濃、比拿鐵更甜。也要試試Cà Phê Dừa（椰子咖啡）——濃郁、冰涼、讓人上癮。</div>
         <div class="cw">📍 <span class="en">The Workshop Coffee, 27 Ngô Đức Kế, District 1</span><span class="zh">第1郡吳德繼街27號 The Workshop Coffee</span></div>
         <a class="mb" href="https://maps.google.com/?cid=8864834756804505306" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- SPA -->
+<section class="sec" id="spa">
+<div class="wrap">
+  <div class="sh rv">
+    <div class="ey"><span class="en">🛁 Spa & Wellness</span><span class="zh">🛁 SPA與養生</span></div>
+    <h2 class="st2 en">Relax &amp; <em>Recharge</em></h2>
+    <h2 class="st2 zh">放鬆<em>身心</em></h2>
+    <p class="sl2 en">After days of exploring, treat yourself to Saigon's best spa experiences — from Korean jjim jil bang to rooftop dessert spas.</p>
+    <p class="sl2 zh">探索多日後，好好犒賞自己——從韓式汗蒸幕到天台甜點SPA，西貢最特別的身心放鬆體驗。</p>
+  </div>
+  <div class="spa-grid rv">
+
+    <!-- The Sparadise -->
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">♨️</span><span class="ct en">Eco Jjim Jil Bang</span><span class="ct zh">韓式汗蒸幕</span></div>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Korean_jjimjilbang_interior.jpg?width=800" alt="Jjim Jil Bang Korean spa" loading="lazy" onerror="this.style.display='none'">
+        <div class="ctag gc en">Eco · Onsen · Jjim Jil Bang</div><div class="ctag gc zh">環保 · 溫泉 · 韓式汗蒸幕</div>
+        <div class="crat">₫500K–800K (NT$556–889)</div>
+        <div class="new-label"><span class="en">🆕 NEW</span><span class="zh">🆕 新增</span></div>
+      </div>
+      <div class="cb">
+        <div class="cn en">The Sparadise</div><div class="cn zh">The Sparadise</div>
+        <div class="cv">Eco-Friendly Spa · Jjim Jil Bang · Onsen</div>
+        <div class="cd en">An eco-conscious wellness retreat offering a full Korean jjim jil bang experience with onsen mineral pools and healing rooms. Sustainably designed with natural materials and calming forest aesthetics. A rare concept in Saigon — perfect for a half-day recharge after sightseeing. Packages from ₫500K–800K.</div>
+        <div class="cd zh">以環保為理念的養生度假空間，提供完整的韓式汗蒸幕體驗，含溫泉礦物浴池和各種療癒房間。以天然材料和森林系美學打造，空間寧靜舒適。這種概念在西貢十分罕見，觀光後來個半日放鬆最合適。套餐₫500K–800K起。</div>
+        <div class="cw">📍 <span class="en">The Sparadise, Ho Chi Minh City</span><span class="zh">The Sparadise，胡志明市</span></div>
+        <a class="mb" href="https://maps.app.goo.gl/1kDZrUWvoVaUg5iH9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
+      </div>
+    </div>
+
+    <!-- Lang Spa -->
+    <div class="card">
+      <div class="ci">
+        <div class="cfl"><span class="cf">🌿</span><span class="ct en">Rooftop Spa</span><span class="ct zh">天台SPA</span></div>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rooftop_pool_Vietnam.jpg?width=800" alt="Rooftop spa Thao Dien" loading="lazy" onerror="this.style.display='none'">
+        <div class="ctag gc en">Rooftop Dessert Spa · Thảo Điền</div><div class="ctag gc zh">天台甜點SPA · 草田區</div>
+        <div class="crat">₫500K–800K (NT$556–889)</div>
+        <div class="new-label"><span class="en">🆕 NEW</span><span class="zh">🆕 新增</span></div>
+      </div>
+      <div class="cb">
+        <div class="cn en">Lang Spa</div><div class="cn zh">Lang Spa</div>
+        <div class="cv">Rooftop Spa & Dessert · Thảo Điền</div>
+        <div class="cd en">A unique rooftop spa experience in the stylish Thảo Điền neighborhood. Combine a rejuvenating body treatment with rooftop desserts and drinks overlooking the treetops of District 2. Beloved by both locals and expats for its relaxed vibe and curated treatments. Packages from ₫500K–800K.</div>
+        <div class="cd zh">位於時尚的草田區（Thảo Điền），獨特的天台SPA體驗。在身體護理後，於俯瞰第2郡綠蔭的天台享用甜點和飲品。放鬆的氛圍和精選療程深受在地人和外國居民喜愛。套餐₫500K–800K起。</div>
+        <div class="cw">📍 <span class="en">Lang Spa, Thảo Điền, District 2</span><span class="zh">第2郡草田區 Lang Spa</span></div>
+        <a class="mb" href="https://maps.app.goo.gl/LcFbpLVdnU1foLFS6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="en">Google Maps</span><span class="zh">查看地圖</span></a>
       </div>
     </div>
 
@@ -891,6 +1057,25 @@ section[id]{scroll-margin-top:108px;}
         <li><span class="en">Best ATMs: Vietcombank or BIDV in the city</span><span class="zh">最佳ATM：市區Vietcombank或BIDV</span></li>
         <li><span class="en">Carry ₫200K–₫500K cash for daily street expenses</span><span class="zh">每日攜帶₫200K–₫500K現金備用</span></li>
       </ul>
+      <div style="padding:0 18px 16px;">
+        <div style="font-size:.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mu);margin-bottom:6px;margin-top:4px;"><span class="en">VND Banknote Quick Reference</span><span class="zh">越南盾鈔票快速對照</span></div>
+        <table class="vnd-tbl">
+          <thead><tr>
+            <th><span class="en">Note</span><span class="zh">面額</span></th>
+            <th>≈ TWD</th>
+            <th><span class="en">What it buys</span><span class="zh">能買什麼</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td><strong>500,000 ₫</strong></td><td>≈ NT$556</td><td><span class="en">Taxi ride across town / nice restaurant</span><span class="zh">跨區計程車 / 好館子一餐</span></td></tr>
+            <tr><td><strong>200,000 ₫</strong></td><td>≈ NT$222</td><td><span class="en">Upscale bowl of phở + drink</span><span class="zh">好河粉一碗 + 飲料</span></td></tr>
+            <tr><td><strong>100,000 ₫</strong></td><td>≈ NT$111</td><td><span class="en">Street food meal + coffee</span><span class="zh">街邊一餐 + 咖啡</span></td></tr>
+            <tr><td><strong>50,000 ₫</strong></td><td>≈ NT$56</td><td><span class="en">Bánh mì sandwich</span><span class="zh">越式三明治一個</span></td></tr>
+            <tr><td><strong>20,000 ₫</strong></td><td>≈ NT$22</td><td><span class="en">Fresh juice / bus ticket</span><span class="zh">現榨果汁 / 公車票</span></td></tr>
+            <tr><td><strong>10,000 ₫</strong></td><td>≈ NT$11</td><td><span class="en">Small snack at market</span><span class="zh">市場小點心</span></td></tr>
+            <tr><td><strong>1,000–5,000 ₫</strong></td><td>≈ NT$1–6</td><td><span class="en">Pocket change</span><span class="zh">零錢而已</span></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <div class="nc">
@@ -963,6 +1148,7 @@ section[id]{scroll-margin-top:108px;}
     <a href="#daisy"><span class="en">Daisy's Note</span><span class="zh">Daisy的信</span></a>
     <a href="#sights"><span class="en">Sights</span><span class="zh">景點</span></a>
     <a href="#food"><span class="en">Food</span><span class="zh">美食</span></a>
+    <a href="#spa"><span class="en">Spa</span><span class="zh">SPA</span></a>
     <a href="#transport"><span class="en">Transport</span><span class="zh">交通</span></a>
     <a href="#culture"><span class="en">Culture</span><span class="zh">文化</span></a>
     <a href="#notices"><span class="en">Notices</span><span class="zh">須知</span></a>
